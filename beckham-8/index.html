@@ -232,7 +232,7 @@
     </p>
 
     <p>
-      The girl behind the counter asked, <em>"You mean Bergkamp?"</em> I said, <em>"No, David Beckham."</em> She pressed again, <em>"Dennis Bergkamp?"</em> So I held up my piece of paper, spelled it out to prove it was right-still with that kid-thrill of wondering whether I had actually spelled it right myself-and she was stubborn enough (or locked enough onto Bergkamp, who wore #8 for the Netherlands) that she still ended up putting <strong>#8</strong> on the back.
+      The shop owner, a woman asked, <em>"You mean Bergkamp?"</em> I said, <em>"No, David Beckham."</em> She pressed again, <em>"Dennis Bergkamp?"</em> So I held up my piece of paper, spelled it out to prove it was right-still with that kid-thrill of wondering whether I had actually spelled it right myself-and she was stubborn enough (or locked enough onto Bergkamp, who wore #8 for the Netherlands) that she still ended up putting <strong>#8</strong> on the back.
     </p>
 
     <p>
@@ -360,7 +360,7 @@
     </p>
 
     <p>
-      The girl behind the counter asked, <em>"You mean Bergkamp?"</em> I said, <em>"No, David Beckham."</em> She pressed again, <em>"Dennis Bergkamp?"</em> So I held up my piece of paper, spelled it out to prove it was right-still with that kid-thrill of wondering whether I had actually spelled it right myself-and she was stubborn enough (or locked enough onto Bergkamp, who wore #8 for the Netherlands) that she still ended up putting <strong>#8</strong> on the back.
+      The shop owner, a woman asked, <em>"You mean Bergkamp?"</em> I said, <em>"No, David Beckham."</em> She pressed again, <em>"Dennis Bergkamp?"</em> So I held up my piece of paper, spelled it out to prove it was right-still with that kid-thrill of wondering whether I had actually spelled it right myself-and she was stubborn enough (or locked enough onto Bergkamp, who wore #8 for the Netherlands) that she still ended up putting <strong>#8</strong> on the back.
     </p>
 
     <p>
@@ -463,54 +463,99 @@
 
 
 
+
+
+
 <script id="errata-inplace-it-js">
 (function () {
-  var PHRASES = [
-    ["BECKHAM #8: THE WRONG NUMBER ON THE RIGHT SHIRT", "BECKHAM #8: IL NUMERO SBAGLIATO SULLA MAGLIA GIUSTA"],
-    ["How a 1996 Inter friendly on Italian TV, a handwritten slip of paper from Via della Liberta', Ollysport in Genova, and a 1995-96 grey Umbro shirt led to a promise I need David Beckham's help to keep.", "Come un'amichevole contro l'Inter nella TV italiana del 1996, un foglietto scritto a mano da Via della Liberta' Ollysport in Via della Liberta a Genova e una maglia grigia Umbro del 1995-96 hanno portato a una promessa per cui mi serve l'aiuto di David Beckham."],
-    ["If you know anything about 1990s football kits, you know the 1995-96 Manchester United grey Umbro away shirt. It is the infamous "invisible" kit-the one Sir Alex Ferguson famously forced his players to rip off at half-time against Southampton in April 1996 because he claimed they couldn't see each other against the crowd.", "Se conosci un minimo le maglie da calcio degli anni Novanta, conosci la maglia da trasferta grigia Umbro del Manchester United del 1995-96. E la famosa divisa "invisibile", quella che Sir Alex Ferguson fece cambiare ai giocatori nell'intervallo contro il Southampton nell'aprile del 1996 dicendo che non riuscivano a vedersi in campo tra il pubblico."],
-    ["Before it was retired forever, a 20-year-old David Beckham wore it-with #24 on his back. Mine has #8 pressed onto it. And there is a very specific 1996 reason why.", "Prima che venisse accantonata per sempre, un David Beckham ventenne la indosso con il numero 24 sulle spalle. La mia ha stampato il numero 8. E c'e un motivo ben preciso legato al 1996."],
-    ["In the summer of 1996, I watched Manchester United play Inter Milan in a pre-season friendly on Italian TV. Back then, Beckham wasn't a global icon yet. He hadn't played for England, hadn't inherited the #7 shirt, and wasn't famous in Italy at all. I watched him play against Inter and immediately decided I wanted to be him.", "Nell'estate del 1996 ho guardato Manchester United contro Inter in un'amichevole estiva in TV in Italia. Allora Beckham non era ancora un'icona globale: non aveva ancora giocato per l'Inghilterra, non aveva ereditato il numero 7 e in Italia non era affatto famoso. L'ho visto in TV e ho deciso subito che volevo essere lui."],
-    ["Manchester faded away eventually, and I also eventually became a Liverpool supporter.", "Col tempo la fase Manchester e svanita e alla fine sono diventato anche un tifoso del Liverpool."],
-    ["Manchester faded away eventually.", "Col tempo la fase Manchester e svanita e alla fine sono diventato anche un tifoso del Liverpool."],
-    ["Front of my 1995-96 Umbro away shirt: charcoal/red/white collar, crest, and SHARP VIEWCAM chest band.", "Davanti alla mia maglia da trasferta Umbro del 1995-96: colletto antracite, rosso e bianco, stemma e fascia sul petto SHARP VIEWCAM."],
-    ["Close-up of the red BECKHAM print and number 8 on the 1995-96 grey shirt", "Primo piano della stampa rossa BECKHAM e del numero 8 sulla maglia grigia del 1995-96"],
+  var MAP = [
+    [
+      "How a 1996 Inter friendly on Italian TV, a handwritten slip of paper from Via della Liberta', Ollysport in Genova, and a 1995-96 grey Umbro shirt led to a promise I need David Beckham's help to keep.",
+      "Come un'amichevole contro l'Inter nella TV italiana del 1996, un foglietto scritto a mano da Via della Liberta', Ollysport a Genova e una maglia grigia Umbro del 1995-96 hanno portato a una promessa per cui mi serve l'aiuto di David Beckham."
+    ],
+    [
+      "If you know anything about 1990s football kits, you know the 1995-96 Manchester United grey Umbro away shirt. It is the infamous "invisible" kit-the one Sir Alex Ferguson famously forced his players to rip off at half-time against Southampton in April 1996 because he claimed they couldn't see each other against the crowd.",
+      "Se conosci un minimo le maglie da calcio degli anni Novanta, conosci la maglia da trasferta grigia Umbro del Manchester United del 1995-96. E la famosa divisa "invisibile", quella che Sir Alex Ferguson fece cambiare ai giocatori nell'intervallo contro il Southampton nell'aprile del 1996 dicendo che non riuscivano a vedersi in campo tra il pubblico."
+    ],
+    [
+      "Before it was retired forever, a 20-year-old David Beckham wore it-with #24 on his back. Mine has #8 pressed onto it. And there is a very specific 1996 reason why.",
+      "Prima che venisse accantonata per sempre, un David Beckham ventenne la indosso con il numero 24 sulle spalle. La mia ha stampato il numero 8. E c'e un motivo ben preciso legato al 1996."
+    ],
+    [
+      "In the summer of 1996, I watched Manchester United play Inter Milan in a pre-season friendly on Italian TV. Back then, Beckham wasn't a global icon yet. He hadn't played for England, hadn't inherited the #7 shirt, and wasn't famous in Italy at all. I watched him play against Inter and immediately decided I wanted to be him.",
+      "Nell'estate del 1996 ho guardato Manchester United contro Inter in un'amichevole estiva in TV in Italia. Allora Beckham non era ancora un'icona globale: non aveva ancora giocato per l'Inghilterra, non aveva ereditato il numero 7 e in Italia non era affatto famoso. L'ho visto in TV e ho deciso subito che volevo essere lui."
+    ],
+    [
+      "Manchester faded away eventually, and I also eventually became a Liverpool supporter.",
+      "Col tempo la fase Manchester e svanita e alla fine sono diventato anche un tifoso del Liverpool."
+    ],
+    [
+      "Manchester faded away eventually.",
+      "Col tempo la fase Manchester e svanita e alla fine sono diventato anche un tifoso del Liverpool."
+    ],
+    [
+      "Front of my 1995-96 Umbro away shirt: charcoal/red/white collar, crest, and SHARP VIEWCAM chest band.",
+      "Davanti alla mia maglia da trasferta Umbro del 1995-96: colletto antracite, rosso e bianco, stemma e fascia sul petto SHARP VIEWCAM."
+    ],
+    [
+      "Close-up of the red BECKHAM print and number 8 on the 1995-96 grey shirt",
+      "Primo piano della stampa rossa BECKHAM e del numero 8 sulla maglia grigia del 1995-96"
+    ],
+    [
+      "BECKHAM #8: THE WRONG NUMBER ON THE RIGHT SHIRT",
+      "BECKHAM #8: IL NUMERO SBAGLIATO SULLA MAGLIA GIUSTA"
+    ],
+    ["the shop owner, a woman", "la proprietaria del negozio, una donna"],
+    ["The shop owner, a woman", "La proprietaria del negozio, una donna"],
+    ["1995-96 Man Utd Away", "1995-96 Trasferta Man Utd"],
+    ["#24 (Later #7)", "#24 (Poi #7)"],
     ["MAKER / SPONSOR", "MARCHIO / SPONSOR"],
     ["PRINTED BACK", "RETRO STAMPATO"],
     ["ACTUAL 95-96 NO.", "NUMERO REALE 95-96"],
-    ["1995-96 Man Utd Away", "1995-96 Trasferta Man Utd"],
-    ["#24 (Later #7)", "#24 (Poi #7)"],
     ["SHIRT ARCHIVE", "ARCHIVIO MAGLIE"],
     ["Language:", "Lingua:"],
     ["KIT", "MAGLIA"]
   ];
 
-  // Store original English text on first load
-  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-  var nodes = [];
-  var n;
-  while ((n = walker.nextNode())) {
-    if (n.nodeValue && n.nodeValue.trim().length > 0) {
-      nodes.push({ node: n, en: n.nodeValue });
+  function collapseWs(s) {
+    return s.replace(/\s+/g, " ").trim();
+  }
+
+  var entries = [];
+  function collectTextNodes(root) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var n;
+    while ((n = walker.nextNode())) {
+      var pEl = n.parentElement;
+      if (!pEl) continue;
+      if (pEl.tagName === "SCRIPT" || pEl.tagName === "STYLE") continue;
+      if (n.nodeValue && n.nodeValue.trim().length > 0) {
+        entries.push({ node: n, original: n.nodeValue });
+      }
     }
   }
 
-  function translateText(src) {
-    var out = src;
-    for (var i = 0; i < PHRASES.length; i++) {
-      if (out.indexOf(PHRASES[i][0]) !== -1) {
-        out = out.split(PHRASES[i][0]).join(PHRASES[i][1]);
+  function translateStr(orig) {
+    var out = orig;
+    for (var i = 0; i < MAP.length; i++) {
+      var en = MAP[i][0];
+      var it = MAP[i][1];
+      if (out.indexOf(en) !== -1) {
+        out = out.split(en).join(it);
+      } else {
+        var normOut = collapseWs(out);
+        var normEn = collapseWs(en);
+        if (normEn.length > 0 && normOut.indexOf(normEn) !== -1) {
+          var lead = (out.match(/^\s*/) || [""])[0];
+          var trail = (out.match(/\s*$/) || [""])[0];
+          out = lead + normOut.split(normEn).join(it) + trail;
+        }
       }
     }
     return out;
   }
 
-  function applyLang(lang) {
-    var isIt = (lang === "it");
-    document.documentElement.setAttribute("lang", isIt ? "it" : "en");
-    for (var i = 0; i < nodes.length; i++) {
-      nodes[i].node.nodeValue = isIt ? translateText(nodes[i].en) : nodes[i].en;
-    }
+  function syncButtons(isIt) {
     var bEn = document.getElementById("switch-en-btn");
     var bIt = document.getElementById("switch-it-btn");
     if (bEn) {
@@ -525,17 +570,49 @@
       bIt.style.borderColor = isIt ? "#e5b869" : "rgba(255,255,255,0.28)";
       bIt.style.fontWeight = isIt ? "700" : "400";
     }
+  }
+
+  function setLang(lang) {
+    var isIt = (lang === "it");
+    document.documentElement.setAttribute("lang", isIt ? "it" : "en");
+    document.documentElement.setAttribute("data-errata-lang", isIt ? "it" : "en");
+    for (var i = 0; i < entries.length; i++) {
+      entries[i].node.nodeValue = isIt ? translateStr(entries[i].original) : entries[i].original;
+    }
+    syncButtons(isIt);
     try { localStorage.setItem("errata_beckham_lang", isIt ? "it" : "en"); } catch (e) {}
   }
 
-  var bEn = document.getElementById("switch-en-btn");
-  var bIt = document.getElementById("switch-it-btn");
-  if (bEn) bEn.addEventListener("click", function () { applyLang("en"); });
-  if (bIt) bIt.addEventListener("click", function () { applyLang("it"); });
+  function init() {
+    collectTextNodes(document.body);
 
-  var saved = "en";
-  try { saved = localStorage.getItem("errata_beckham_lang") || "en"; } catch (e) {}
-  applyLang(saved);
+    var bEn = document.getElementById("switch-en-btn");
+    var bIt = document.getElementById("switch-it-btn");
+    if (bEn) bEn.addEventListener("click", function (e) { e.preventDefault(); setLang("en"); });
+    if (bIt) bIt.addEventListener("click", function (e) { e.preventDefault(); setLang("it"); });
+
+    // Delegate clicks on any EN/IT button just in case
+    document.addEventListener("click", function (e) {
+      var target = e.target;
+      if (!target) return;
+      var txt = (target.textContent || "").trim().toUpperCase();
+      if (target.id === "switch-it-btn" || target.getAttribute("data-lang-choice") === "it" || txt === "IT") {
+        setLang("it");
+      } else if (target.id === "switch-en-btn" || target.getAttribute("data-lang-choice") === "en" || txt === "EN") {
+        setLang("en");
+      }
+    });
+
+    var saved = "en";
+    try { saved = localStorage.getItem("errata_beckham_lang") || "en"; } catch (err) {}
+    setLang(saved);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 })();
 </script>
 
