@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>errata — Andrea Merella</title>
-  <link rel="stylesheet" href="./css/merella-agent.css" />
   <style>
     :root {
       --bg: #121519;
@@ -23,9 +22,10 @@
       color: var(--ink);
       font-family: var(--sans);
       line-height: 1.6;
-      padding: 40px 20px 72px;
+      padding: 36px 20px 110px;
       background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
       background-size: 24px 24px;
+      overflow-x: hidden;
     }
     .wrap { max-width: 820px; margin: 0 auto; }
     .topbar {
@@ -38,26 +38,28 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 40px;
+      margin-bottom: 32px;
     }
     .kicker { color: var(--gold); }
     .nav-links a { color: var(--muted); text-decoration: none; }
     .nav-links a:hover { color: var(--ink); }
+
+    /* Wordmark + character sitting right beside it on open canvas */
     .masthead {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 22px;
-      margin-bottom: 14px;
+      gap: 24px;
+      margin-bottom: 12px;
     }
-    .errata-wordmark-img {
-      height: clamp(72px, 14vw, 112px);
+    .errata-wm-img {
+      height: clamp(74px, 14vw, 112px);
       width: auto;
       display: block;
       transform: rotate(-3deg);
     }
-    .errata-wordmark-script {
+    .errata-wm-script {
       font-family: var(--script);
       font-size: clamp(3.6rem, 9vw, 5.6rem);
       font-weight: 700;
@@ -66,10 +68,87 @@
       transform: rotate(-3deg);
       display: inline-block;
     }
+
+    .beside-guide {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .m-char-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: flex-end;
+      line-height: 0;
+    }
+    .m-sprite {
+      max-width: 96px;
+      max-height: 108px;
+      width: auto;
+      height: auto;
+      display: block;
+      transform-origin: bottom center;
+      transition: transform 0.2s ease;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+    }
+    .m-sprite.m-walk { transform: translateX(-2px) translateY(-2px); }
+    .m-sprite.m-run  { transform: translateX(3px) translateY(-4px); }
+    .m-sprite.m-jump { transform: translateY(-14px) scale(1.03); }
+    .m-sprite.m-land { transform: translateY(2px) scaleX(1.05) scaleY(0.95); }
+
+    .m-side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 230px;
+      font-family: var(--mono);
+    }
+    .m-status {
+      font-size: 11px;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+    .m-ask-row {
+      display: flex;
+      gap: 4px;
+    }
+    .m-ask-input {
+      flex: 1;
+      min-width: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 7px;
+    }
+    .m-ask-input:focus { outline: 1px solid var(--gold); border-color: var(--gold); }
+    .m-mini-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: var(--gold);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 4px 7px;
+      cursor: pointer;
+    }
+    .m-mini-btn:hover { border-color: var(--gold); }
+    .m-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
     .sketch-rule {
-      width: min(460px, 100%);
+      width: min(480px, 100%);
       height: 14px;
-      margin: 8px auto 14px;
+      margin: 10px auto 14px;
       display: block;
       opacity: 0.75;
     }
@@ -77,9 +156,10 @@
       text-align: center;
       color: var(--muted);
       margin: 0 auto 36px;
-      max-width: 540px;
+      max-width: 560px;
       font-size: 1rem;
     }
+
     .post {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -91,6 +171,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 22px 24px;
+      margin-bottom: 24px;
       transition: border-color 0.18s ease, transform 0.18s ease;
     }
     .post:hover { border-color: var(--gold); transform: translateY(-2px); }
@@ -106,6 +187,15 @@
       padding: 8px 12px;
       border-radius: 6px;
     }
+
+    .m-letter {
+      display: inline-block;
+      cursor: pointer;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .m-letter:hover { color: var(--gold); }
+
     footer {
       margin-top: 56px;
       text-align: center;
@@ -115,52 +205,381 @@
     }
     @media (max-width: 640px) {
       .post { grid-template-columns: 1fr; }
-      .post-badge { justify-self: start; }
+      .m-sprite { max-width: 78px; max-height: 90px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .m-sprite, .m-letter { transition: none !important; transform: none !important; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="wrap" id="top-section">
     <header class="topbar">
       <div>
-        <div class="kicker">PERSONAL ARCHIVE // NOTES &amp; MISPRINTS</div>
-        <div>AMSTERDAM</div>
+        <div class="kicker">AMSTERDAM // ERRATA</div>
+        <div>STORIES · ARTICLES · FUNNY BITS</div>
       </div>
       <nav class="nav-links" aria-label="Archive navigation">
         <a href="./beckham-8/">001 · Beckham #8</a>
       </nav>
     </header>
 
-    <section class="masthead" aria-label="Errata header">
-      <h1 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">errata</h1>
-      <span class="errata-wordmark-script">errata</span>
-      <div id="merella-companion-mount"></div>
+    <section class="masthead" id="hero-section" aria-label="Errata header">
+      <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">errata</h1>
+      <img
+        src="./assets/errata-wordmark.png"
+        alt="errata"
+        class="errata-wm-img"
+        onerror="this.style.display='none';document.getElementById('wm-script').style.display='inline-block';"
+      />
+      <span id="wm-script" class="errata-wm-script" style="display:none;">errata</span>
+
+      <div class="beside-guide" id="merella-guide">
+        <button class="m-char-btn" id="m-btn" type="button" aria-label="Interact with MERELLA">
+          <img class="m-sprite" id="m-sprite" src="./assets/merella/idle.png" alt="MERELLA" />
+        </button>
+        <div class="m-side-panel">
+          <div class="m-status" id="m-status">Ask what a piece is about.</div>
+          <div class="m-ask-row">
+            <input class="m-ask-input" id="m-ask-input" type="text" placeholder="Ask about a story or review..." aria-label="Ask MERELLA" />
+            <button class="m-mini-btn" id="m-ask-send" type="button">Ask</button>
+          </div>
+          <div class="m-controls">
+            <button class="m-mini-btn" id="m-sound" type="button" aria-pressed="false">Sound: Off</button>
+            <button class="m-mini-btn" id="m-shave" type="button" title="Shaving sequence">Shave</button>
+            <button class="m-mini-btn" id="m-reset" type="button" hidden>Reset</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <svg class="sketch-rule" viewBox="0 0 460 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <path d="M4 8 C120 3, 330 12, 456 6" stroke="#f3f1ec" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="6 4 18 3" />
     </svg>
 
-    <p class="intro">Football shirts, music, Genova memories, and things lived through and written down.</p>
+    <p class="intro">Errata stories, articles, funny bits — Amsterdam. Plus article reviews.</p>
 
-    <main>
+    <main id="archive-section">
       <a class="post" href="./beckham-8/">
         <div>
-          <div class="meta">001 · DEC 2026 · IT / EN</div>
+          <div class="meta">001 · ARTICLE REVIEW · IT / EN</div>
           <div class="title">BECKHAM #8: The Wrong Number on the Right Shirt</div>
-          <div class="desc">How a 1996 Inter friendly on Italian TV and a stubborn sports shop in Genova left me with a #8 I need David Beckham to sign.</div>
-          <div class="read-cta">Read article →</div>
+          <div class="desc">Review: a 1996 Inter friendly on TV, a sports shop, and a #8 shirt.</div>
+          <div class="read-cta">Read review →</div>
         </div>
         <div class="post-badge">BECKHAM #8</div>
       </a>
     </main>
 
-    <footer>
-      errata — personal archive of misprints &amp; notes by Andrea Merella
+    <footer id="footer-section">
+      errata — Amsterdam · Andrea Merella
     </footer>
   </div>
 
-  <script src="./js/merella-audio.js"></script>
-  <script src="./js/merella-agent.js"></script>
+  <script>
+    (function () {
+      const BASE = "./assets/merella/";
+      const BALD_KEY = "errata_merella_bald_v1";
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const PRIO = { idle: 0, scroll: 1, section: 2, wave: 3, kick: 4, coding: 5, shave: 6 };
+
+      class QuietAudio {
+        constructor() { this.muted = true; this.ctx = null; }
+        toggle() {
+          this.muted = !this.muted;
+          if (!this.muted && !this.ctx) {
+            const C = window.AudioContext || window.webkitAudioContext;
+            if (C) this.ctx = new C();
+          }
+          if (!this.muted && this.ctx && this.ctx.state === "suspended") {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.muted;
+        }
+        tone(freq = 320, dur = 0.06) {
+          if (this.muted || !this.ctx) return;
+          const t = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.035, t);
+          gain.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+          osc.connect(gain).connect(this.ctx.destination);
+          osc.start(t);
+          osc.stop(t + dur + 0.01);
+        }
+      }
+
+      class Controller {
+        constructor() {
+          this.audio = new QuietAudio();
+          this.bald = sessionStorage.getItem(BALD_KEY) === "1";
+          this.coding = false;
+          this.prio = PRIO.idle;
+          this.state = "idle";
+          this.timers = [];
+          this.hidden = document.hidden;
+          this.lastY = window.scrollY;
+          this.lastT = performance.now();
+          this.scrollTimer = null;
+          this.seen = new WeakSet();
+
+          this.sprite = document.getElementById("m-sprite");
+          this.status = document.getElementById("m-status");
+          this.btn = document.getElementById("m-btn");
+          this.soundBtn = document.getElementById("m-sound");
+          this.shaveBtn = document.getElementById("m-shave");
+          this.resetBtn = document.getElementById("m-reset");
+          this.askInput = document.getElementById("m-ask-input");
+          this.askSend = document.getElementById("m-ask-send");
+          this.resetBtn.hidden = !this.bald;
+
+          this.bind();
+          this.setupLetters();
+          this.entryWave();
+        }
+
+        wait(ms, fn) {
+          const id = window.setTimeout(() => {
+            this.timers = this.timers.filter((x) => x !== id);
+            if (!this.hidden) fn();
+          }, ms);
+          this.timers.push(id);
+        }
+
+        clearWait() {
+          this.timers.forEach((id) => window.clearTimeout(id));
+          this.timers = [];
+        }
+
+        pose(frame, cls = "") {
+          this.sprite.src = `${BASE}${frame}.png`;
+          this.sprite.className = cls ? `m-sprite ${cls}` : "m-sprite";
+        }
+
+        say(msg) {
+          if (msg) this.status.textContent = msg;
+        }
+
+        rest() {
+          this.clearWait();
+          if (this.coding) {
+            this.prio = PRIO.coding;
+            this.state = "coding";
+            this.pose("coding", "");
+            this.say("Assistant open — coding.");
+            return;
+          }
+          this.prio = PRIO.idle;
+          this.state = "idle";
+          this.pose(this.bald ? "bald_peace" : "idle", "");
+          this.say("Amsterdam notes & reviews.");
+        }
+
+        entryWave() {
+          this.clearWait();
+          this.prio = PRIO.wave;
+          this.state = "wave";
+          this.pose(this.bald ? "bald_peace" : "wave", "");
+          this.say("Hey — ask what a piece is.");
+          this.wait(1100, () => this.rest());
+        }
+
+        setCoding(active) {
+          this.coding = Boolean(active);
+          if (this.coding && PRIO.coding >= this.prio) {
+            this.clearWait();
+            this.prio = PRIO.coding;
+            this.state = "coding";
+            this.pose("coding", "");
+            this.say("Assistant open — coding.");
+          } else if (!this.coding && this.state === "coding") {
+            this.rest();
+          }
+        }
+
+        runShave() {
+          this.clearWait();
+          this.prio = PRIO.shave;
+          this.state = "shave";
+          const steps = [
+            [0, "shave_grab", "Grabbing the beanie...", () => this.audio.tone(270, 0.05)],
+            [650, "shave_beanie_off", "Beanie off.", () => this.audio.tone(310, 0.05)],
+            [1350, "shave_buzz_1", "First buzz pass...", () => this.audio.tone(145, 0.08)],
+            [2050, "shave_buzz_2", "Second buzz pass...", () => this.audio.tone(155, 0.08)],
+            [2750, "shave_proud", "Clean trim.", () => this.audio.tone(440, 0.08)],
+            [3550, "bald_peace", "Peace — saved for session.", () => {
+              this.bald = true;
+              sessionStorage.setItem(BALD_KEY, "1");
+              this.resetBtn.hidden = false;
+              this.audio.tone(520, 0.07);
+            }]
+          ];
+          steps.forEach(([ms, frame, text, fn]) => {
+            this.wait(ms, () => {
+              this.pose(frame, "");
+              this.say(text);
+              if (fn) fn();
+            });
+          });
+          this.wait(4800, () => this.rest());
+        }
+
+        resetLook() {
+          sessionStorage.removeItem(BALD_KEY);
+          this.bald = false;
+          this.resetBtn.hidden = true;
+          this.entryWave();
+        }
+
+        kickLetter(el) {
+          if (PRIO.kick < this.prio) return;
+          this.clearWait();
+          this.prio = PRIO.kick;
+          this.state = "kick";
+          this.pose("jump_kick", "");
+          this.audio.tone(190, 0.09);
+          this.say("Kicked.");
+          if (!reduced) {
+            const dx = (Math.random() > 0.5 ? 1 : -1) * 26;
+            const dy = -14;
+            el.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(${dx * 0.4}deg)`;
+            this.wait(260, () => {
+              el.style.transform = "translate3d(0, 0, 0) rotate(0deg)";
+            });
+          }
+          this.wait(650, () => this.rest());
+        }
+
+        setupLetters() {
+          document.querySelectorAll(".title").forEach((el) => {
+            if (el.dataset.kickBound) return;
+            el.dataset.kickBound = "1";
+            const txt = el.textContent;
+            el.textContent = "";
+            [...txt].forEach((ch) => {
+              if (!ch.trim()) {
+                el.appendChild(document.createTextNode(ch));
+                return;
+              }
+              const s = document.createElement("span");
+              s.className = "m-letter";
+              s.textContent = ch;
+              s.addEventListener("click", (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                this.kickLetter(s);
+              });
+              el.appendChild(s);
+            });
+          });
+        }
+
+        answer(raw) {
+          const q = (raw || "").toLowerCase().trim();
+          this.setCoding(true);
+          let reply = "Errata stories, articles, funny bits from Amsterdam, plus article reviews.";
+          if (q.includes("beckham") || q.includes("shirt") || q.includes("001") || q.includes("review")) {
+            reply = "001 review: a 1996 Inter friendly on TV, a sports shop, and a #8 shirt.";
+          } else if (q.includes("amsterdam") || q.includes("story") || q.includes("funny") || q.includes("errata")) {
+            reply = "Errata stories, articles, funny bits — Amsterdam.";
+          }
+          this.say(reply);
+          this.wait(2200, () => this.setCoding(false));
+        }
+
+        bind() {
+          this.btn.addEventListener("click", () => {
+            this.audio.tone(360, 0.05);
+            if (PRIO.wave >= this.prio) {
+              this.clearWait();
+              this.prio = PRIO.wave;
+              this.state = "wave";
+              this.pose(this.bald ? "bald_peace" : "wave", "");
+              this.say("Ask what a piece is.");
+              this.wait(1000, () => this.rest());
+            }
+          });
+
+          this.soundBtn.addEventListener("click", () => {
+            const muted = this.audio.toggle();
+            this.soundBtn.setAttribute("aria-pressed", String(!muted));
+            this.soundBtn.textContent = muted ? "Sound: Off" : "Sound: On";
+            if (!muted) this.audio.tone(440, 0.06);
+          });
+
+          this.shaveBtn.addEventListener("click", () => this.runShave());
+          this.resetBtn.addEventListener("click", () => this.resetLook());
+
+          const submitQ = () => {
+            if (!this.askInput) return;
+            this.answer(this.askInput.value);
+            this.askInput.value = "";
+          };
+          if (this.askSend) this.askSend.addEventListener("click", submitQ);
+          if (this.askInput) {
+            this.askInput.addEventListener("keydown", (e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                submitQ();
+              }
+            });
+          }
+
+          window.addEventListener("scroll", () => {
+            if (this.hidden || reduced) return;
+            const now = performance.now();
+            const dy = Math.abs(window.scrollY - this.lastY);
+            const dt = Math.max(16, now - this.lastT);
+            this.lastY = window.scrollY;
+            this.lastT = now;
+            if (dy < 6 || PRIO.scroll < this.prio) return;
+            const mode = (dy / dt) > 1.35 ? "run" : "walk";
+            this.prio = PRIO.scroll;
+            this.state = mode;
+            this.pose(mode, `m-${mode}`);
+            window.clearTimeout(this.scrollTimer);
+            this.scrollTimer = window.setTimeout(() => {
+              if (this.state === "walk" || this.state === "run") this.rest();
+            }, 180);
+          }, { passive: true });
+
+          const sections = document.querySelectorAll("section, main, footer");
+          if ("IntersectionObserver" in window && sections.length) {
+            const obs = new IntersectionObserver((entries) => {
+              entries.forEach((en) => {
+                if (en.isIntersecting && !this.seen.has(en.target)) {
+                  this.seen.add(en.target);
+                  if (window.scrollY > 40 && !reduced && PRIO.section >= this.prio) {
+                    this.clearWait();
+                    this.prio = PRIO.section;
+                    this.state = "jump";
+                    this.pose("jump", "m-jump");
+                    this.wait(300, () => {
+                      this.state = "land";
+                      this.pose("land", "m-land");
+                    });
+                    this.wait(650, () => this.rest());
+                  }
+                }
+              });
+            }, { threshold: 0.35 });
+            sections.forEach((s) => obs.observe(s));
+          }
+
+          document.addEventListener("visibilitychange", () => {
+            this.hidden = document.hidden;
+            if (this.hidden) this.clearWait();
+            else this.rest();
+          });
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        window.errataMerella = new Controller();
+      });
+    })();
+  </script>
 </body>
 </html>
