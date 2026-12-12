@@ -42,6 +42,72 @@
     .meta { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
     .title { font-size: 1.2rem; font-weight: 800; color: #fff; margin-bottom: 4px; }
     .desc { font-size: 0.95rem; color: var(--muted); }
+  
+    /* Compact Personal Assistant Sprite Companion */
+    .assistant-dock {
+      position: fixed;
+      right: 22px;
+      bottom: 20px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .assistant-bubble {
+      display: none;
+      pointer-events: auto;
+      max-width: 248px;
+      background: #191d23;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+    .assistant-bubble.open { display: block; }
+    .assistant-bubble .tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .assistant-btn {
+      pointer-events: auto;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .assistant-sprite {
+      width: 64px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
+      animation: errata-bob 3s ease-in-out infinite;
+      transition: transform 0.2s ease;
+    }
+    .assistant-btn:hover .assistant-sprite {
+      transform: translateY(-3px) scale(1.05);
+    }
+    .assistant-sprite.do-jump {
+      animation: errata-jump 0.48s cubic-bezier(0.22, 1, 0.36, 1) 1;
+    }
+    @keyframes errata-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes errata-jump {
+      0% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-18px) scale(1.04); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
   </style>
 </head>
 <body>
@@ -56,5 +122,60 @@
       <div class="desc">How a 1996 Inter friendly on Italian TV and a stubborn sports shop in Genova left me with a #8 I need David Beckham to sign.</div>
     </a>
   </main>
+
+  <div class="assistant-dock" id="errata-assistant" data-avatar-mode="sprite">
+    <div class="assistant-bubble" id="errata-bubble" role="dialog" aria-label="Personal assistant">
+      <div class="tag">● assistant // ready for anam</div>
+      <div>Ciao—keeping watch over <strong>errata</strong>. Click to jump, hover to wave.</div>
+    </div>
+    <button class="assistant-btn" id="errata-assistant-btn" type="button" aria-label="Assistant avatar">
+      <img class="assistant-sprite" id="errata-sprite" src="./assets/sprite/coding.png" alt="Andrea assistant sprite" />
+    </button>
+  </div>
+  <script>
+    (function () {
+      const btn = document.getElementById("errata-assistant-btn");
+      const sprite = document.getElementById("errata-sprite");
+      const bubble = document.getElementById("errata-bubble");
+      if (!btn || !sprite || !bubble) return;
+
+      const frames = {
+        coding: "./assets/sprite/coding.png",
+        idle: "./assets/sprite/idle.png",
+        wave: "./assets/sprite/wave.png",
+        jump: "./assets/sprite/jump.png"
+      };
+
+      let baseState = "coding";
+      setInterval(() => {
+        if (bubble.classList.contains("open")) return;
+        baseState = baseState === "coding" ? "idle" : "coding";
+        sprite.src = frames[baseState];
+      }, 6000);
+
+      btn.addEventListener("mouseenter", () => {
+        sprite.src = frames.wave;
+      });
+
+      btn.addEventListener("mouseleave", () => {
+        if (!bubble.classList.contains("open")) {
+          sprite.src = frames[baseState];
+        }
+      });
+
+      btn.addEventListener("click", () => {
+        const nextOpen = !bubble.classList.contains("open");
+        bubble.classList.toggle("open", nextOpen);
+        sprite.src = frames.jump;
+        sprite.classList.remove("do-jump");
+        void sprite.offsetWidth;
+        sprite.classList.add("do-jump");
+        setTimeout(() => {
+          sprite.src = nextOpen ? frames.wave : frames[baseState];
+        }, 480);
+      });
+    })();
+  </script>
+
 </body>
 </html>
