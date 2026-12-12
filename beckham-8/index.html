@@ -338,11 +338,60 @@
 </script>
 
 
-<article class="errata-it-article" data-ver="it" lang="it">
-  <p><strong>BECKHAM #8: il numero sbagliato sulla maglia giusta</strong></p>
-  <p>Nell'estate del 1996 ho guardato Manchester United contro Inter in un'amichevole estiva in TV in Italia. Allora Beckham non era ancora un'icona globale: non aveva ancora giocato per l'Inghilterra, non aveva ereditato il numero 7 e in Italia non era affatto famoso. L'ho visto in TV e ho deciso subito che volevo essere lui.</p>
-  <p>C'era un negozio di articoli sportivi a Genova, la maglia grigia Umbro della stagione 1995-96 con il numero 8 e il nome dietro, e quel momento d'estate che ha fatto scattare tutto. Col tempo la fase Manchester è svanita e alla fine sono diventato anche un tifoso del Liverpool. Non ho nessuna simpatia per il Manchester United, eppure quella maglia numero 8 resta lì, e la leggenda resta.</p>
-</article>
+
+
+
+<script id="beckham-lang-controller">
+(function () {
+  var btnEn = document.getElementById("pick-en");
+  var btnIt = document.getElementById("pick-it");
+  var itSec = document.getElementById("article-it");
+  var mainEl = document.querySelector("main");
+
+  // Collect all top-level children inside <main> except the switcher and #article-it
+  var enNodes = [];
+  if (mainEl) {
+    Array.prototype.forEach.call(mainEl.children, function (child) {
+      if (child.id !== "beckham-lang-bar" && child.id !== "article-it") {
+        enNodes.push(child);
+      }
+    });
+  }
+
+  function showLang(lang) {
+    var isIt = (lang === "it");
+    document.documentElement.setAttribute("lang", isIt ? "it" : "en");
+
+    enNodes.forEach(function (el) {
+      el.style.display = isIt ? "none" : "";
+    });
+    if (itSec) {
+      itSec.style.display = isIt ? "block" : "none";
+    }
+
+    if (btnEn) {
+      btnEn.style.background = isIt ? "transparent" : "#e5b869";
+      btnEn.style.color = isIt ? "inherit" : "#121519";
+      btnEn.style.borderColor = isIt ? "rgba(255,255,255,0.3)" : "#e5b869";
+      btnEn.style.fontWeight = isIt ? "400" : "700";
+    }
+    if (btnIt) {
+      btnIt.style.background = isIt ? "#e5b869" : "transparent";
+      btnIt.style.color = isIt ? "#121519" : "inherit";
+      btnIt.style.borderColor = isIt ? "#e5b869" : "rgba(255,255,255,0.3)";
+      btnIt.style.fontWeight = isIt ? "700" : "400";
+    }
+    try { localStorage.setItem("beckham_8_lang", isIt ? "it" : "en"); } catch (e) {}
+  }
+
+  if (btnEn) btnEn.addEventListener("click", function () { showLang("en"); });
+  if (btnIt) btnIt.addEventListener("click", function () { showLang("it"); });
+
+  var saved = "en";
+  try { saved = localStorage.getItem("beckham_8_lang") || "en"; } catch (e) {}
+  showLang(saved);
+})();
+</script>
 
 </body>
 </html>
