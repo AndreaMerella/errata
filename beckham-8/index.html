@@ -466,16 +466,18 @@
 
 
 
+
+
 <script id="errata-inplace-it-js">
 (function () {
-  var MAP = [
+  var PAIRS = [
     [
       "How a 1996 Inter friendly on Italian TV, a handwritten slip of paper from Via della Liberta', Ollysport in Genova, and a 1995-96 grey Umbro shirt led to a promise I need David Beckham's help to keep.",
       "Come un'amichevole contro l'Inter nella TV italiana del 1996, un foglietto scritto a mano da Via della Liberta', Ollysport a Genova e una maglia grigia Umbro del 1995-96 hanno portato a una promessa per cui mi serve l'aiuto di David Beckham."
     ],
     [
-      "If you know anything about 1990s football kits, you know the 1995-96 Manchester United grey Umbro away shirt. It is the infamous "invisible" kit-the one Sir Alex Ferguson famously forced his players to rip off at half-time against Southampton in April 1996 because he claimed they couldn't see each other against the crowd.",
-      "Se conosci un minimo le maglie da calcio degli anni Novanta, conosci la maglia da trasferta grigia Umbro del Manchester United del 1995-96. E la famosa divisa "invisibile", quella che Sir Alex Ferguson fece cambiare ai giocatori nell'intervallo contro il Southampton nell'aprile del 1996 dicendo che non riuscivano a vedersi in campo tra il pubblico."
+      "If you know anything about 1990s football kits, you know the 1995-96 Manchester United grey Umbro away shirt. It is the infamous \"invisible\" kit-the one Sir Alex Ferguson famously forced his players to rip off at half-time against Southampton in April 1996 because he claimed they couldn't see each other against the crowd.",
+      "Se conosci un minimo le maglie da calcio degli anni Novanta, conosci la maglia da trasferta grigia Umbro del Manchester United del 1995-96. E la famosa divisa \"invisibile\", quella che Sir Alex Ferguson fece cambiare ai giocatori nell'intervallo contro il Southampton nell'aprile del 1996 dicendo che non riuscivano a vedersi in campo tra il pubblico."
     ],
     [
       "Before it was retired forever, a 20-year-old David Beckham wore it-with #24 on his back. Mine has #8 pressed onto it. And there is a very specific 1996 reason why.",
@@ -517,45 +519,45 @@
     ["KIT", "MAGLIA"]
   ];
 
-  function collapseWs(s) {
-    return s.replace(/\s+/g, " ").trim();
+  function compactSpaces(str) {
+    return str.split(/\s+/).join(" ").trim();
   }
 
-  var entries = [];
-  function collectTextNodes(root) {
-    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
-    var n;
-    while ((n = walker.nextNode())) {
-      var pEl = n.parentElement;
-      if (!pEl) continue;
-      if (pEl.tagName === "SCRIPT" || pEl.tagName === "STYLE") continue;
-      if (n.nodeValue && n.nodeValue.trim().length > 0) {
-        entries.push({ node: n, original: n.nodeValue });
+  var items = [];
+  function scan(node) {
+    if (!node) return;
+    if (node.nodeType === 3) {
+      var pTag = node.parentElement ? node.parentElement.tagName : "";
+      if (pTag !== "SCRIPT" && pTag !== "STYLE" && node.nodeValue && node.nodeValue.trim() !== "") {
+        items.push({ el: node, raw: node.nodeValue });
       }
+      return;
+    }
+    var children = node.childNodes;
+    for (var i = 0; i < children.length; i++) {
+      scan(children[i]);
     }
   }
 
-  function translateStr(orig) {
-    var out = orig;
-    for (var i = 0; i < MAP.length; i++) {
-      var en = MAP[i][0];
-      var it = MAP[i][1];
-      if (out.indexOf(en) !== -1) {
-        out = out.split(en).join(it);
+  function mapText(raw) {
+    var cur = raw;
+    for (var i = 0; i < PAIRS.length; i++) {
+      var en = PAIRS[i][0];
+      var it = PAIRS[i][1];
+      if (cur.indexOf(en) !== -1) {
+        cur = cur.split(en).join(it);
       } else {
-        var normOut = collapseWs(out);
-        var normEn = collapseWs(en);
-        if (normEn.length > 0 && normOut.indexOf(normEn) !== -1) {
-          var lead = (out.match(/^\s*/) || [""])[0];
-          var trail = (out.match(/\s*$/) || [""])[0];
-          out = lead + normOut.split(normEn).join(it) + trail;
+        var cCur = compactSpaces(cur);
+        var cEn = compactSpaces(en);
+        if (cEn && cCur.indexOf(cEn) !== -1) {
+          cur = cCur.split(cEn).join(it);
         }
       }
     }
-    return out;
+    return cur;
   }
 
-  function syncButtons(isIt) {
+  function paintButtons(isIt) {
     var bEn = document.getElementById("switch-en-btn");
     var bIt = document.getElementById("switch-it-btn");
     if (bEn) {
@@ -572,49 +574,45 @@
     }
   }
 
-  function setLang(lang) {
+  function setLanguage(lang) {
     var isIt = (lang === "it");
     document.documentElement.setAttribute("lang", isIt ? "it" : "en");
-    document.documentElement.setAttribute("data-errata-lang", isIt ? "it" : "en");
-    for (var i = 0; i < entries.length; i++) {
-      entries[i].node.nodeValue = isIt ? translateStr(entries[i].original) : entries[i].original;
+    for (var i = 0; i < items.length; i++) {
+      items[i].el.nodeValue = isIt ? mapText(items[i].raw) : items[i].raw;
     }
-    syncButtons(isIt);
+    paintButtons(isIt);
     try { localStorage.setItem("errata_beckham_lang", isIt ? "it" : "en"); } catch (e) {}
   }
 
-  function init() {
-    collectTextNodes(document.body);
+  function start() {
+    scan(document.body);
 
     var bEn = document.getElementById("switch-en-btn");
     var bIt = document.getElementById("switch-it-btn");
-    if (bEn) bEn.addEventListener("click", function (e) { e.preventDefault(); setLang("en"); });
-    if (bIt) bIt.addEventListener("click", function (e) { e.preventDefault(); setLang("it"); });
-
-    // Delegate clicks on any EN/IT button just in case
-    document.addEventListener("click", function (e) {
-      var target = e.target;
-      if (!target) return;
-      var txt = (target.textContent || "").trim().toUpperCase();
-      if (target.id === "switch-it-btn" || target.getAttribute("data-lang-choice") === "it" || txt === "IT") {
-        setLang("it");
-      } else if (target.id === "switch-en-btn" || target.getAttribute("data-lang-choice") === "en" || txt === "EN") {
-        setLang("en");
-      }
-    });
+    if (bEn) {
+      bEn.onclick = function (e) {
+        if (e) e.preventDefault();
+        setLanguage("en");
+      };
+    }
+    if (bIt) {
+      bIt.onclick = function (e) {
+        if (e) e.preventDefault();
+        setLanguage("it");
+      };
+    }
 
     var saved = "en";
-    try { saved = localStorage.getItem("errata_beckham_lang") || "en"; } catch (err) {}
-    setLang(saved);
+    try { saved = localStorage.getItem("errata_beckham_lang") || "en"; } catch (e) {}
+    setLanguage(saved);
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
+    document.addEventListener("DOMContentLoaded", start);
   } else {
-    init();
+    start();
   }
 })();
 </script>
-
 </body>
 </html>
