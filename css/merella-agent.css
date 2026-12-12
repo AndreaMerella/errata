@@ -1,0 +1,113 @@
+
+.masthead-companion {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border: 1px dashed rgba(229, 184, 105, 0.4);
+  border-radius: 10px;
+  background: rgba(25, 29, 35, 0.72);
+}
+.masthead-companion-btn {
+  position: relative;
+  width: 78px;
+  height: 86px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.masthead-companion-btn:focus-visible {
+  outline: 2px solid #e5b869;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+.merella-sprite {
+  max-width: 78px;
+  max-height: 84px;
+  width: auto;
+  height: auto;
+  display: block;
+  transform-origin: bottom center;
+  transition: transform 0.16s ease;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+}
+.merella-sprite.anim-idle { animation: merellaFloat 2.8s ease-in-out infinite; }
+.merella-sprite.anim-coding { animation: merellaType 0.55s steps(2, end) infinite; }
+.merella-sprite.anim-walk { animation: merellaWalk 0.42s ease-in-out infinite; }
+.merella-sprite.anim-run { animation: merellaRun 0.24s ease-in-out infinite; }
+.merella-sprite.anim-jump { transform: translateY(-16px) scale(1.04); }
+.merella-sprite.anim-land { transform: translateY(2px) scaleX(1.06) scaleY(0.94); }
+.merella-sprite.anim-buzz { animation: merellaBuzz 0.08s linear infinite; }
+
+@keyframes merellaFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes merellaType {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-2px) rotate(-1.5deg); }
+}
+@keyframes merellaWalk {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-4px) rotate(2deg); }
+}
+@keyframes merellaRun {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-6px) rotate(4deg); }
+}
+@keyframes merellaBuzz {
+  0% { transform: translateX(-1px); }
+  50% { transform: translateX(1px); }
+  100% { transform: translateX(-1px); }
+}
+
+.merella-note-box {
+  max-width: 175px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #f3f1ec;
+}
+.merella-note-box .tag {
+  display: block;
+  font-size: 9.5px;
+  color: #e5b869;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 2px;
+}
+.merella-mini-actions {
+  display: flex;
+  gap: 5px;
+  margin-top: 5px;
+}
+.merella-mini-actions button {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f3f1ec;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  font-size: 10px;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+.merella-mini-actions button:hover,
+.merella-mini-actions button:focus-visible {
+  border-color: #e5b869;
+  color: #e5b869;
+  outline: none;
+}
+
+.merella-kick-char {
+  display: inline-block;
+  cursor: pointer;
+  will-change: transform;
+}
+.merella-kick-char:hover { color: #e5b869; }
+
+@media (prefers-reduced-motion: reduce) {
+  .merella-sprite { animation: none !important; transition: none !important; }
+}

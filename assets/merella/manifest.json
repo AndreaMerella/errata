@@ -1,0 +1,114 @@
+{
+  "sheet": "sprite.jpeg",
+  "grid": "6x3",
+  "frames": {
+    "idle": {
+      "file": "idle.png",
+      "w": 141,
+      "h": 284,
+      "alpha_pct": 31.9
+    },
+    "walk": {
+      "file": "walk.png",
+      "w": 357,
+      "h": 349,
+      "alpha_pct": 100.0
+    },
+    "run": {
+      "file": "run.png",
+      "w": 164,
+      "h": 283,
+      "alpha_pct": 37.2
+    },
+    "jump": {
+      "file": "jump.png",
+      "w": 180,
+      "h": 287,
+      "alpha_pct": 41.2
+    },
+    "land": {
+      "file": "land.png",
+      "w": 357,
+      "h": 55,
+      "alpha_pct": 93.0
+    },
+    "climb": {
+      "file": "climb.png",
+      "w": 198,
+      "h": 288,
+      "alpha_pct": 46.0
+    },
+    "slide": {
+      "file": "slide.png",
+      "w": 207,
+      "h": 349,
+      "alpha_pct": 56.0
+    },
+    "jump_kick": {
+      "file": "jump_kick.png",
+      "w": 17,
+      "h": 152,
+      "alpha_pct": 81.2
+    },
+    "football_kick": {
+      "file": "football_kick.png",
+      "w": 178,
+      "h": 349,
+      "alpha_pct": 54.0
+    },
+    "punch": {
+      "file": "punch.png",
+      "w": 212,
+      "h": 349,
+      "alpha_pct": 61.0
+    },
+    "coding": {
+      "file": "coding.png",
+      "w": 357,
+      "h": 264,
+      "alpha_pct": 96.5
+    },
+    "wave": {
+      "file": "wave.png",
+      "w": 217,
+      "h": 314,
+      "alpha_pct": 53.0
+    },
+    "shave_grab": {
+      "file": "shave_grab.png",
+      "w": 214,
+      "h": 350,
+      "alpha_pct": 60.9
+    },
+    "shave_beanie_off": {
+      "file": "shave_beanie_off.png",
+      "w": 52,
+      "h": 350,
+      "alpha_pct": 93.3
+    },
+    "shave_buzz_1": {
+      "file": "shave_buzz_1.png",
+      "w": 173,
+      "h": 350,
+      "alpha_pct": 55.1
+    },
+    "shave_buzz_2": {
+      "file": "shave_buzz_2.png",
+      "w": 170,
+      "h": 350,
+      "alpha_pct": 56.7
+    },
+    "shave_proud": {
+      "file": "shave_proud.png",
+      "w": 19,
+      "h": 38,
+      "alpha_pct": 31.2
+    },
+    "bald_peace": {
+      "file": "bald_peace.png",
+      "w": 194,
+      "h": 350,
+      "alpha_pct": 56.7
+    }
+  }
+}
