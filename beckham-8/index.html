@@ -166,7 +166,7 @@
   <button id="btn-ver-it" type="button" style="padding:5px 11px;border-radius:4px;border:1px solid rgba(255,255,255,0.28);background:transparent;color:#f3f1ec;font-weight:400;cursor:pointer;">IT</button>
 </div>
 
-<div id="errata-full-en" lang="en">
+
     <div class="kicker">
       <span>SHIRT ARCHIVE // NO. 001</span>
       <span>GENOVA &rarr; MERSEYSIDE &rarr; AMSTERDAM</span>
@@ -420,7 +420,7 @@
       <span>ARCHIVE ENTRY // 1995-96 UMBRO AWAY</span>
       <span id="status-msg">READY TO SHARE</span>
     </footer>
-  </div>
+  
 
 </article>
 
@@ -460,36 +460,78 @@
 
 
 
-<script id="errata-clean-switcher-js">
+
+
+
+<script id="errata-inplace-it-js">
 (function () {
-  var enBox = document.getElementById("errata-full-en");
-  var itBox = document.getElementById("errata-full-it");
-  var btnEn = document.getElementById("btn-ver-en");
-  var btnIt = document.getElementById("btn-ver-it");
+  var PHRASES = [
+    ["BECKHAM #8: THE WRONG NUMBER ON THE RIGHT SHIRT", "BECKHAM #8: IL NUMERO SBAGLIATO SULLA MAGLIA GIUSTA"],
+    ["How a 1996 Inter friendly on Italian TV, a handwritten slip of paper in Genova, and a 1995-96 grey Umbro shirt led to a promise I need David Beckham's help to keep.", "Come un'amichevole contro l'Inter nella TV italiana del 1996, un foglietto scritto a mano a Genova e una maglia grigia Umbro del 1995-96 hanno portato a una promessa per cui mi serve l'aiuto di David Beckham."],
+    ["If you know anything about 1990s football kits, you know the 1995-96 Manchester United grey Umbro away shirt. It is the infamous "invisible" kit-the one Sir Alex Ferguson famously forced his players to rip off at half-time against Southampton in April 1996 because he claimed they couldn't see each other against the crowd.", "Se conosci un minimo le maglie da calcio degli anni Novanta, conosci la maglia da trasferta grigia Umbro del Manchester United del 1995-96. E la famosa divisa "invisibile", quella che Sir Alex Ferguson fece cambiare ai giocatori nell'intervallo contro il Southampton nell'aprile del 1996 dicendo che non riuscivano a vedersi in campo tra il pubblico."],
+    ["Before it was retired forever, a 20-year-old David Beckham wore it-with #24 on his back. Mine has #8 pressed onto it. And there is a very specific 1996 reason why.", "Prima che venisse accantonata per sempre, un David Beckham ventenne la indosso con il numero 24 sulle spalle. La mia ha stampato il numero 8. E c'e un motivo ben preciso legato al 1996."],
+    ["In the summer of 1996, I watched Manchester United play Inter Milan in a pre-season friendly on Italian TV. Back then, Beckham wasn't a global icon yet. He hadn't played for England, hadn't inherited the #7 shirt, and wasn't famous in Italy at all. I watched him play against Inter and immediately decided I wanted to be him.", "Nell'estate del 1996 ho guardato Manchester United contro Inter in un'amichevole estiva in TV in Italia. Allora Beckham non era ancora un'icona globale: non aveva ancora giocato per l'Inghilterra, non aveva ereditato il numero 7 e in Italia non era affatto famoso. L'ho visto in TV e ho deciso subito che volevo essere lui."],
+    ["Manchester faded away eventually, and I also eventually became a Liverpool supporter.", "Col tempo la fase Manchester e svanita e alla fine sono diventato anche un tifoso del Liverpool."],
+    ["Manchester faded away eventually.", "Col tempo la fase Manchester e svanita e alla fine sono diventato anche un tifoso del Liverpool."],
+    ["Front of my 1995-96 Umbro away shirt: charcoal/red/white collar, crest, and SHARP VIEWCAM chest band.", "Davanti alla mia maglia da trasferta Umbro del 1995-96: colletto antracite, rosso e bianco, stemma e fascia sul petto SHARP VIEWCAM."],
+    ["Close-up of the red BECKHAM print and number 8 on the 1995-96 grey shirt", "Primo piano della stampa rossa BECKHAM e del numero 8 sulla maglia grigia del 1995-96"],
+    ["MAKER / SPONSOR", "MARCHIO / SPONSOR"],
+    ["PRINTED BACK", "RETRO STAMPATO"],
+    ["ACTUAL 95-96 NO.", "NUMERO REALE 95-96"],
+    ["1995-96 Man Utd Away", "1995-96 Trasferta Man Utd"],
+    ["#24 (Later #7)", "#24 (Poi #7)"],
+    ["SHIRT ARCHIVE", "ARCHIVIO MAGLIE"],
+    ["Language:", "Lingua:"],
+    ["KIT", "MAGLIA"]
+  ];
+
+  // Store original English text on first load
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+  var nodes = [];
+  var n;
+  while ((n = walker.nextNode())) {
+    if (n.nodeValue && n.nodeValue.trim().length > 0) {
+      nodes.push({ node: n, en: n.nodeValue });
+    }
+  }
+
+  function translateText(src) {
+    var out = src;
+    for (var i = 0; i < PHRASES.length; i++) {
+      if (out.indexOf(PHRASES[i][0]) !== -1) {
+        out = out.split(PHRASES[i][0]).join(PHRASES[i][1]);
+      }
+    }
+    return out;
+  }
 
   function applyLang(lang) {
     var isIt = (lang === "it");
     document.documentElement.setAttribute("lang", isIt ? "it" : "en");
-    if (enBox) enBox.style.display = isIt ? "none" : "block";
-    if (itBox) itBox.style.display = isIt ? "block" : "none";
-
-    if (btnEn) {
-      btnEn.style.background = isIt ? "transparent" : "#e5b869";
-      btnEn.style.color = isIt ? "#f3f1ec" : "#121519";
-      btnEn.style.borderColor = isIt ? "rgba(255,255,255,0.28)" : "#e5b869";
-      btnEn.style.fontWeight = isIt ? "400" : "700";
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].node.nodeValue = isIt ? translateText(nodes[i].en) : nodes[i].en;
     }
-    if (btnIt) {
-      btnIt.style.background = isIt ? "#e5b869" : "transparent";
-      btnIt.style.color = isIt ? "#121519" : "#f3f1ec";
-      btnIt.style.borderColor = isIt ? "#e5b869" : "rgba(255,255,255,0.28)";
-      btnIt.style.fontWeight = isIt ? "700" : "400";
+    var bEn = document.getElementById("switch-en-btn");
+    var bIt = document.getElementById("switch-it-btn");
+    if (bEn) {
+      bEn.style.background = isIt ? "transparent" : "#e5b869";
+      bEn.style.color = isIt ? "#f3f1ec" : "#121519";
+      bEn.style.borderColor = isIt ? "rgba(255,255,255,0.28)" : "#e5b869";
+      bEn.style.fontWeight = isIt ? "400" : "700";
+    }
+    if (bIt) {
+      bIt.style.background = isIt ? "#e5b869" : "transparent";
+      bIt.style.color = isIt ? "#121519" : "#f3f1ec";
+      bIt.style.borderColor = isIt ? "#e5b869" : "rgba(255,255,255,0.28)";
+      bIt.style.fontWeight = isIt ? "700" : "400";
     }
     try { localStorage.setItem("errata_beckham_lang", isIt ? "it" : "en"); } catch (e) {}
   }
 
-  if (btnEn) btnEn.addEventListener("click", function () { applyLang("en"); });
-  if (btnIt) btnIt.addEventListener("click", function () { applyLang("it"); });
+  var bEn = document.getElementById("switch-en-btn");
+  var bIt = document.getElementById("switch-it-btn");
+  if (bEn) bEn.addEventListener("click", function () { applyLang("en"); });
+  if (bIt) bIt.addEventListener("click", function () { applyLang("it"); });
 
   var saved = "en";
   try { saved = localStorage.getItem("errata_beckham_lang") || "en"; } catch (e) {}
