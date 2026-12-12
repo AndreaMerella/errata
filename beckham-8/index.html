@@ -469,125 +469,73 @@
 
 
 
-<script id="errata-inplace-it-js">
+<script id="errata-toggle-js">
 (function () {
-  var SUBS = [
+  var DICT = [
     [
       "How a 1996 Inter friendly on Italian TV, a handwritten slip of paper from Via della Liberta', Ollysport in Genova, and a 1995-96 grey Umbro shirt led to a promise I need David Beckham's help to keep.",
       "Come un'amichevole contro l'Inter nella TV italiana del 1996, un foglietto scritto a mano da Via della Liberta', Ollysport a Genova e una maglia grigia Umbro del 1995-96 hanno portato a una promessa per cui mi serve l'aiuto di David Beckham."
     ],
     [
-      "If you know anything about 1990s football kits, you know the 1995-96 Manchester United grey Umbro away shirt.",
-      "Se conosci un minimo le maglie da calcio degli anni Novanta, conosci la maglia da trasferta grigia Umbro del Manchester United del 1995-96."
+      "If you know anything about 1990s football kits, you know the 1995-96 Manchester United grey Umbro away shirt. It is the infamous \"invisible\" kit-the one Sir Alex Ferguson famously forced his players to rip off at half-time against Southampton in April 1996 because he claimed they couldn't see each other against the crowd.",
+      "Se conosci un minimo le maglie da calcio degli anni Novanta, conosci la maglia da trasferta grigia Umbro del Manchester United del 1995-96. E la famosa divisa \"invisibile\", quella che Sir Alex Ferguson fece cambiare ai giocatori nell'intervallo contro il Southampton nell'aprile del 1996 dicendo che non riuscivano a vedersi in campo tra il pubblico."
     ],
     [
-      "It is the infamous \"invisible\" kit-the one Sir Alex Ferguson famously forced his players to rip off at half-time against Southampton in April 1996 because he claimed they couldn't see each other against the crowd.",
-      "E la famosa divisa \"invisibile\", quella che Sir Alex Ferguson fece cambiare ai giocatori nell'intervallo contro il Southampton nell'aprile del 1996 dicendo che non riuscivano a vedersi in campo tra il pubblico."
+      "Before it was retired forever, a 20-year-old David Beckham wore it-with #24 on his back. Mine has #8 pressed onto it. And there is a very specific 1996 reason why.",
+      "Prima che venisse accantonata per sempre, un David Beckham ventenne la indosso con il numero 24 sulle spalle. La mia ha stampato il numero 8. E c'e un motivo ben preciso legato al 1996."
     ],
     [
-      "Before it was retired forever, a 20-year-old David Beckham wore it-with #24 on his back.",
-      "Prima che venisse accantonata per sempre, un David Beckham ventenne la indosso con il numero 24 sulle spalle."
-    ],
-    [
-      "Mine has #8 pressed onto it. And there is a very specific 1996 reason why.",
-      "La mia ha stampato il numero 8. E c'e un motivo ben preciso legato al 1996."
-    ],
-    [
-      "In the summer of 1996, I watched Manchester United play Inter Milan in a pre-season friendly on Italian TV.",
-      "Nell'estate del 1996 ho guardato Manchester United contro Inter in un'amichevole estiva in TV in Italia."
-    ],
-    [
-      "Back then, Beckham wasn't a global icon yet. He hadn't played for England, hadn't inherited the #7 shirt, and wasn't famous in Italy at all.",
-      "Allora Beckham non era ancora un'icona globale: non aveva ancora giocato per l'Inghilterra, non aveva ereditato il numero 7 e in Italia non era affatto famoso."
-    ],
-    [
-      "I watched him play against Inter and immediately decided I wanted to be him.",
-      "L'ho visto in TV e ho deciso subito che volevo essere lui."
+      "In the summer of 1996, I watched Manchester United play Inter Milan in a pre-season friendly on Italian TV. Back then, Beckham wasn't a global icon yet. He hadn't played for England, hadn't inherited the #7 shirt, and wasn't famous in Italy at all. I watched him play against Inter and immediately decided I wanted to be him.",
+      "Nell'estate del 1996 ho guardato Manchester United contro Inter in un'amichevole estiva in TV in Italia. Allora Beckham non era ancora un'icona globale: non aveva ancora giocato per l'Inghilterra, non aveva ereditato il numero 7 e in Italia non era affatto famoso. L'ho visto in TV e ho deciso subito che volevo essere lui."
     ],
     [
       "Manchester faded away eventually, and I also eventually became a Liverpool supporter.",
       "Col tempo la fase Manchester e svanita e alla fine sono diventato anche un tifoso del Liverpool."
     ],
-    [
-      "Manchester faded away eventually.",
-      "Col tempo la fase Manchester e svanita e alla fine sono diventato anche un tifoso del Liverpool."
-    ],
-    [
-      "the shop owner, a woman",
-      "la proprietaria del negozio, una donna"
-    ],
-    [
-      "The shop owner, a woman",
-      "La proprietaria del negozio, una donna"
-    ],
-    [
-      "Front of my 1995-96 Umbro away shirt: charcoal/red/white collar, crest, and SHARP VIEWCAM chest band.",
-      "Davanti alla mia maglia da trasferta Umbro del 1995-96: colletto antracite, rosso e bianco, stemma e fascia sul petto SHARP VIEWCAM."
-    ],
-    [
-      "Close-up of the red BECKHAM print and number 8 on the 1995-96 grey shirt",
-      "Primo piano della stampa rossa BECKHAM e del numero 8 sulla maglia grigia del 1995-96"
-    ],
-    [
-      "BECKHAM #8: THE WRONG NUMBER ON THE RIGHT SHIRT",
-      "BECKHAM #8: IL NUMERO SBAGLIATO SULLA MAGLIA GIUSTA"
-    ],
+    ["the shop owner, a woman", "la proprietaria del negozio, una donna"],
     ["1995-96 Man Utd Away", "1995-96 Trasferta Man Utd"],
     ["#24 (Later #7)", "#24 (Poi #7)"],
     ["MAKER / SPONSOR", "MARCHIO / SPONSOR"],
     ["PRINTED BACK", "RETRO STAMPATO"],
     ["ACTUAL 95-96 NO.", "NUMERO REALE 95-96"],
     ["SHIRT ARCHIVE", "ARCHIVIO MAGLIE"],
-    ["Language:", "Lingua:"],
     ["KIT", "MAGLIA"]
   ];
 
-  var targets = [];
-  function collect() {
-    targets = [];
-    var els = document.querySelectorAll("p, h1, h2, h3, figcaption, li, td, th, span, label");
-    for (var i = 0; i < els.length; i++) {
-      var el = els[i];
-      if (el.closest && el.closest("script, style")) continue;
-      // Only leaf-like elements or text nodes so we don't double-replace outer wrappers
-      if (el.children.length === 0 && el.textContent && el.textContent.trim().length > 0) {
-        targets.push({ el: el, orig: el.textContent });
-      }
-    }
-    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-    var tn;
-    while ((tn = walker.nextNode())) {
-      if (!tn.parentElement) continue;
-      if (tn.parentElement.closest && tn.parentElement.closest("script, style")) continue;
-      if (tn.nodeValue && tn.nodeValue.trim().length > 0) {
-        targets.push({ el: tn, orig: tn.nodeValue, isText: true });
-      }
+  function norm(s) {
+    return s.replace(/\s+/g, " ").trim();
+  }
+
+  var nodes = [];
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+  var n;
+  while ((n = walker.nextNode())) {
+    var pEl = n.parentElement;
+    if (!pEl || pEl.closest("script, style, #errata-lang-switcher")) continue;
+    if (n.nodeValue && n.nodeValue.trim()) {
+      nodes.push({ node: n, en: n.nodeValue });
     }
   }
 
-  function cleanWs(s) {
-    return s.split(/\s+/).join(" ").trim();
-  }
-
-  function applySub(str) {
-    var out = str;
-    for (var i = 0; i < SUBS.length; i++) {
-      var en = SUBS[i][0];
-      var it = SUBS[i][1];
+  function toIt(text) {
+    var out = text;
+    for (var i = 0; i < DICT.length; i++) {
+      var en = DICT[i][0];
+      var it = DICT[i][1];
       if (out.indexOf(en) !== -1) {
         out = out.split(en).join(it);
       } else {
-        var cOut = cleanWs(out);
-        var cEn = cleanWs(en);
-        if (cEn && cOut.indexOf(cEn) !== -1) {
-          out = cOut.split(cEn).join(it);
+        var nOut = norm(out);
+        var nEn = norm(en);
+        if (nEn && nOut.indexOf(nEn) !== -1) {
+          out = nOut.split(nEn).join(it);
         }
       }
     }
     return out;
   }
 
-  function paint(isIt) {
+  function styleBtns(isIt) {
     var bEn = document.getElementById("switch-en-btn");
     var bIt = document.getElementById("switch-it-btn");
     if (bEn) {
@@ -604,38 +552,24 @@
     }
   }
 
-  function setLang(lang) {
-    var isIt = (lang === "it");
+  function apply(lang) {
+    var isIt = lang === "it";
     document.documentElement.setAttribute("lang", isIt ? "it" : "en");
-    for (var i = 0; i < targets.length; i++) {
-      var item = targets[i];
-      var nextVal = isIt ? applySub(item.orig) : item.orig;
-      if (item.isText) {
-        item.el.nodeValue = nextVal;
-      } else {
-        item.el.textContent = nextVal;
-      }
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].node.nodeValue = isIt ? toIt(nodes[i].en) : nodes[i].en;
     }
-    paint(isIt);
+    styleBtns(isIt);
     try { localStorage.setItem("errata_beckham_lang", isIt ? "it" : "en"); } catch (e) {}
   }
 
-  function boot() {
-    collect();
-    var bEn = document.getElementById("switch-en-btn");
-    var bIt = document.getElementById("switch-it-btn");
-    if (bEn) bEn.onclick = function (e) { if (e) e.preventDefault(); setLang("en"); };
-    if (bIt) bIt.onclick = function (e) { if (e) e.preventDefault(); setLang("it"); };
-    var saved = "en";
-    try { saved = localStorage.getItem("errata_beckham_lang") || "en"; } catch (e) {}
-    setLang(saved);
-  }
+  var bEn = document.getElementById("switch-en-btn");
+  var bIt = document.getElementById("switch-it-btn");
+  if (bEn) bEn.addEventListener("click", function () { apply("en"); });
+  if (bIt) bIt.addEventListener("click", function () { apply("it"); });
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
-  } else {
-    boot();
-  }
+  var saved = "en";
+  try { saved = localStorage.getItem("errata_beckham_lang") || "en"; } catch (e) {}
+  apply(saved);
 })();
 </script>
 </body>
