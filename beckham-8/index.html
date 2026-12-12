@@ -152,18 +152,19 @@
   <meta property="og:image" content="https://andreamerella.github.io/errata/assets/merella/idle.png" />
 
 
-<style id="errata-lang-css">
-  html[data-errata-lang="it"] [data-lang="en"] { display: none !important; }
-  html[data-errata-lang="en"] [data-lang="it"] { display: none !important; }
-  .errata-lang-bar { display: inline-flex; gap: 6px; align-items: center; font-family: monospace; font-size: 11px; margin-left: 12px; }
-  .errata-lang-btn { background: transparent; color: inherit; border: 1px solid rgba(255,255,255,0.28); border-radius: 4px; padding: 3px 8px; cursor: pointer; opacity: 0.65; }
-  .errata-lang-btn.active { opacity: 1; border-color: #e5b869; color: #e5b869; font-weight: 700; }
-</style>
+
 
 </head>
 <body>
-<span class="errata-lang-bar" id="errata-lang-bar"><button type="button" class="errata-lang-btn" data-lang-choice="en">EN</button><button type="button" class="errata-lang-btn" data-lang-choice="it">IT</button></span>
+
   <article class="container">
+
+<div id="errata-switch-bar" style="display:flex;gap:8px;align-items:center;margin:0 0 20px 0;padding:10px 12px;border:1px solid rgba(255,255,255,0.16);border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:12px;">
+  <span>Language:</span>
+  <button id="switch-en-btn" type="button" style="padding:4px 10px;border-radius:4px;border:1px solid #e5b869;background:#e5b869;color:#121519;font-weight:700;cursor:pointer;">EN</button>
+  <button id="switch-it-btn" type="button" style="padding:4px 10px;border-radius:4px;border:1px solid rgba(255,255,255,0.3);background:transparent;color:inherit;font-weight:400;cursor:pointer;">IT</button>
+</div>
+<div id="errata-full-en" lang="en">
     <div class="kicker">
       <span>SHIRT ARCHIVE // NO. 001</span>
       <span>GENOVA &rarr; MERSEYSIDE &rarr; AMSTERDAM</span>
@@ -289,7 +290,15 @@
       <span>ARCHIVE ENTRY // 1995-96 UMBRO AWAY</span>
       <span id="status-msg">READY TO SHARE</span>
     </footer>
-  </article>
+  </div>
+
+<div id="errata-full-it" lang="it" style="display:none;">
+  <h2>BECKHAM #8: il numero sbagliato sulla maglia giusta</h2>
+  <p>Nell'estate del 1996 ho guardato Manchester United contro Inter in un'amichevole estiva in TV in Italia. Allora Beckham non era ancora un'icona globale: non aveva ancora giocato per l'Inghilterra, non aveva ereditato il numero 7 e in Italia non era affatto famoso. L'ho visto in TV e ho deciso subito che volevo essere lui.</p>
+  <p>C'era un negozio di articoli sportivi a Genova, la maglia grigia Umbro della stagione 1995-96 con il numero 8 e il nome dietro, e quel momento d'estate che ha fatto scattare tutto. Col tempo la fase Manchester e svanita e alla fine sono diventato anche un tifoso del Liverpool. Non ho nessuna simpatia per il Manchester United, eppure quella maglia numero 8 resta li, e la leggenda resta.</p>
+</div>
+
+</article>
 
   <script>
     const pitchText = "@davidbeckham Help me back up my bluff. Summer 1996: 9-year-old me in Genova watched you play Inter on Italian TV, started copying your kicks with tape-made balls at school break, and went with my mom to a print shop with B-E-C-K-H-A-M written on a slip of paper. The girl kept asking if I meant Dennis Bergkamp, I spelled it out from my note, and she still put #8 instead of #24. Now I live in Amsterdam with a Genoa-loyal son who loves shirts-I told him the number was wrong, he refused to wear it, and I promised we'd get you to sign it. Where can I send it?";
@@ -315,81 +324,54 @@
     }
   </script>
 
-<script id="errata-lang-js">
+
+
+
+
+
+
+
+
+
+<script id="errata-clean-switch-js">
 (function () {
-  function errataLangSet(lang) {
-    var l = (lang === "it") ? "it" : "en";
-    document.documentElement.setAttribute("data-errata-lang", l);
-    document.documentElement.setAttribute("lang", l);
-    document.querySelectorAll("[data-lang-choice]").forEach(function (b) {
-      b.classList.toggle("active", b.getAttribute("data-lang-choice") === l);
+  var enBox = document.getElementById("errata-full-en");
+  var itBox = document.getElementById("errata-full-it");
+  var btnEn = document.getElementById("switch-en-btn");
+  var btnIt = document.getElementById("switch-it-btn");
+
+  function setArticleLang(lang) {
+    var useIt = (lang === "it");
+    document.documentElement.setAttribute("lang", useIt ? "it" : "en");
+    if (enBox) enBox.style.display = useIt ? "none" : "block";
+    if (itBox) itBox.style.display = useIt ? "block" : "none";
+
+    // Also toggle any inline [data-lang] spans if present inside the active block
+    document.querySelectorAll("[data-lang]").forEach(function (el) {
+      el.style.display = (el.getAttribute("data-lang") === (useIt ? "it" : "en")) ? "" : "none";
     });
-    try { localStorage.setItem("errata_lang", l); } catch (e) {}
-  }
-  window.errataLangSet = errataLangSet;
-  document.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-lang-choice]");
-    if (b) errataLangSet(b.getAttribute("data-lang-choice"));
-  });
-  var cur = "en";
-  try { cur = localStorage.getItem("errata_lang") || "en"; } catch (e) {}
-  errataLangSet(cur);
-})();
-</script>
-
-
-
-
-
-<script id="beckham-lang-controller">
-(function () {
-  var btnEn = document.getElementById("pick-en");
-  var btnIt = document.getElementById("pick-it");
-  var itSec = document.getElementById("article-it");
-  var mainEl = document.querySelector("main");
-
-  // Collect all top-level children inside <main> except the switcher and #article-it
-  var enNodes = [];
-  if (mainEl) {
-    Array.prototype.forEach.call(mainEl.children, function (child) {
-      if (child.id !== "beckham-lang-bar" && child.id !== "article-it") {
-        enNodes.push(child);
-      }
-    });
-  }
-
-  function showLang(lang) {
-    var isIt = (lang === "it");
-    document.documentElement.setAttribute("lang", isIt ? "it" : "en");
-
-    enNodes.forEach(function (el) {
-      el.style.display = isIt ? "none" : "";
-    });
-    if (itSec) {
-      itSec.style.display = isIt ? "block" : "none";
-    }
 
     if (btnEn) {
-      btnEn.style.background = isIt ? "transparent" : "#e5b869";
-      btnEn.style.color = isIt ? "inherit" : "#121519";
-      btnEn.style.borderColor = isIt ? "rgba(255,255,255,0.3)" : "#e5b869";
-      btnEn.style.fontWeight = isIt ? "400" : "700";
+      btnEn.style.background = useIt ? "transparent" : "#e5b869";
+      btnEn.style.color = useIt ? "inherit" : "#121519";
+      btnEn.style.borderColor = useIt ? "rgba(255,255,255,0.3)" : "#e5b869";
+      btnEn.style.fontWeight = useIt ? "400" : "700";
     }
     if (btnIt) {
-      btnIt.style.background = isIt ? "#e5b869" : "transparent";
-      btnIt.style.color = isIt ? "#121519" : "inherit";
-      btnIt.style.borderColor = isIt ? "#e5b869" : "rgba(255,255,255,0.3)";
-      btnIt.style.fontWeight = isIt ? "700" : "400";
+      btnIt.style.background = useIt ? "#e5b869" : "transparent";
+      btnIt.style.color = useIt ? "#121519" : "inherit";
+      btnIt.style.borderColor = useIt ? "#e5b869" : "rgba(255,255,255,0.3)";
+      btnIt.style.fontWeight = useIt ? "700" : "400";
     }
-    try { localStorage.setItem("beckham_8_lang", isIt ? "it" : "en"); } catch (e) {}
+    try { localStorage.setItem("errata_beckham_ver", useIt ? "it" : "en"); } catch (e) {}
   }
 
-  if (btnEn) btnEn.addEventListener("click", function () { showLang("en"); });
-  if (btnIt) btnIt.addEventListener("click", function () { showLang("it"); });
+  if (btnEn) btnEn.addEventListener("click", function () { setArticleLang("en"); });
+  if (btnIt) btnIt.addEventListener("click", function () { setArticleLang("it"); });
 
-  var saved = "en";
-  try { saved = localStorage.getItem("beckham_8_lang") || "en"; } catch (e) {}
-  showLang(saved);
+  var initial = "en";
+  try { initial = localStorage.getItem("errata_beckham_ver") || "en"; } catch (e) {}
+  setArticleLang(initial);
 })();
 </script>
 
