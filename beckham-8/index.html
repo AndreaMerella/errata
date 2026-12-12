@@ -159,11 +159,13 @@
 
   <article class="container">
 
-<div id="errata-switch-bar" style="display:flex;gap:8px;align-items:center;margin:0 0 20px 0;padding:10px 12px;border:1px solid rgba(255,255,255,0.16);border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:12px;">
-  <span>Language:</span>
-  <button id="switch-en-btn" type="button" style="padding:4px 10px;border-radius:4px;border:1px solid #e5b869;background:#e5b869;color:#121519;font-weight:700;cursor:pointer;">EN</button>
-  <button id="switch-it-btn" type="button" style="padding:4px 10px;border-radius:4px;border:1px solid rgba(255,255,255,0.3);background:transparent;color:inherit;font-weight:400;cursor:pointer;">IT</button>
+
+
+<div id="errata-lang-switcher" style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:18px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11px;letter-spacing:0.08em;">
+  <button id="btn-ver-en" type="button" style="padding:5px 11px;border-radius:4px;border:1px solid #e5b869;background:#e5b869;color:#121519;font-weight:700;cursor:pointer;">EN</button>
+  <button id="btn-ver-it" type="button" style="padding:5px 11px;border-radius:4px;border:1px solid rgba(255,255,255,0.28);background:transparent;color:#f3f1ec;font-weight:400;cursor:pointer;">IT</button>
 </div>
+
 <div id="errata-full-en" lang="en">
     <div class="kicker">
       <span>SHIRT ARCHIVE // NO. 001</span>
@@ -333,45 +335,43 @@
 
 
 
-<script id="errata-clean-switch-js">
+
+
+
+<script id="errata-clean-switcher-js">
 (function () {
   var enBox = document.getElementById("errata-full-en");
   var itBox = document.getElementById("errata-full-it");
-  var btnEn = document.getElementById("switch-en-btn");
-  var btnIt = document.getElementById("switch-it-btn");
+  var btnEn = document.getElementById("btn-ver-en");
+  var btnIt = document.getElementById("btn-ver-it");
 
-  function setArticleLang(lang) {
-    var useIt = (lang === "it");
-    document.documentElement.setAttribute("lang", useIt ? "it" : "en");
-    if (enBox) enBox.style.display = useIt ? "none" : "block";
-    if (itBox) itBox.style.display = useIt ? "block" : "none";
-
-    // Also toggle any inline [data-lang] spans if present inside the active block
-    document.querySelectorAll("[data-lang]").forEach(function (el) {
-      el.style.display = (el.getAttribute("data-lang") === (useIt ? "it" : "en")) ? "" : "none";
-    });
+  function applyLang(lang) {
+    var isIt = (lang === "it");
+    document.documentElement.setAttribute("lang", isIt ? "it" : "en");
+    if (enBox) enBox.style.display = isIt ? "none" : "block";
+    if (itBox) itBox.style.display = isIt ? "block" : "none";
 
     if (btnEn) {
-      btnEn.style.background = useIt ? "transparent" : "#e5b869";
-      btnEn.style.color = useIt ? "inherit" : "#121519";
-      btnEn.style.borderColor = useIt ? "rgba(255,255,255,0.3)" : "#e5b869";
-      btnEn.style.fontWeight = useIt ? "400" : "700";
+      btnEn.style.background = isIt ? "transparent" : "#e5b869";
+      btnEn.style.color = isIt ? "#f3f1ec" : "#121519";
+      btnEn.style.borderColor = isIt ? "rgba(255,255,255,0.28)" : "#e5b869";
+      btnEn.style.fontWeight = isIt ? "400" : "700";
     }
     if (btnIt) {
-      btnIt.style.background = useIt ? "#e5b869" : "transparent";
-      btnIt.style.color = useIt ? "#121519" : "inherit";
-      btnIt.style.borderColor = useIt ? "#e5b869" : "rgba(255,255,255,0.3)";
-      btnIt.style.fontWeight = useIt ? "700" : "400";
+      btnIt.style.background = isIt ? "#e5b869" : "transparent";
+      btnIt.style.color = isIt ? "#121519" : "#f3f1ec";
+      btnIt.style.borderColor = isIt ? "#e5b869" : "rgba(255,255,255,0.28)";
+      btnIt.style.fontWeight = isIt ? "700" : "400";
     }
-    try { localStorage.setItem("errata_beckham_ver", useIt ? "it" : "en"); } catch (e) {}
+    try { localStorage.setItem("errata_beckham_lang", isIt ? "it" : "en"); } catch (e) {}
   }
 
-  if (btnEn) btnEn.addEventListener("click", function () { setArticleLang("en"); });
-  if (btnIt) btnIt.addEventListener("click", function () { setArticleLang("it"); });
+  if (btnEn) btnEn.addEventListener("click", function () { applyLang("en"); });
+  if (btnIt) btnIt.addEventListener("click", function () { applyLang("it"); });
 
-  var initial = "en";
-  try { initial = localStorage.getItem("errata_beckham_ver") || "en"; } catch (e) {}
-  setArticleLang(initial);
+  var saved = "en";
+  try { saved = localStorage.getItem("errata_beckham_lang") || "en"; } catch (e) {}
+  applyLang(saved);
 })();
 </script>
 
