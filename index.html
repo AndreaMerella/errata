@@ -7,11 +7,11 @@
   <style>
     :root {
       --bg: #121519;
-      --card: #191d23;
+      --surface: #191d23;
       --ink: #f3f1ec;
       --muted: #a6aab2;
       --gold: #e5b869;
-      --border: rgba(255, 255, 255, 0.11);
+      --line: rgba(255, 255, 255, 0.13);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --script: "Bradley Hand", "Segoe Script", "Comic Sans MS", cursive;
@@ -21,563 +21,271 @@
       background: var(--bg);
       color: var(--ink);
       font-family: var(--sans);
-      line-height: 1.6;
-      padding: 36px 20px 110px;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
-      background-size: 24px 24px;
+      line-height: 1.55;
+      padding: 36px 22px 84px;
       overflow-x: hidden;
     }
-    .wrap { max-width: 820px; margin: 0 auto; }
-    .topbar {
+    .page { max-width: 840px; margin: 0 auto; }
+
+    .hdr {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 16px;
       font-family: var(--mono);
       font-size: 11px;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 32px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--line);
     }
-    .kicker { color: var(--gold); }
-    .nav-links a { color: var(--muted); text-decoration: none; }
-    .nav-links a:hover { color: var(--ink); }
+    .hdr .place { color: var(--gold); }
+    .hdr nav a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .hdr nav a:hover { color: var(--gold); }
 
-    /* Wordmark + character sitting right beside it on open canvas */
-    .masthead {
+    .hero {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
       gap: 24px;
-      margin-bottom: 12px;
+      padding: 34px 0 18px;
     }
-    .errata-wm-img {
-      height: clamp(74px, 14vw, 112px);
+    .brand-col { position: relative; }
+    .wordmark-img {
+      height: clamp(74px, 13vw, 112px);
       width: auto;
       display: block;
-      transform: rotate(-3deg);
+      transform: rotate(-2.5deg);
     }
-    .errata-wm-script {
+    .wordmark-fallback {
       font-family: var(--script);
-      font-size: clamp(3.6rem, 9vw, 5.6rem);
+      font-size: clamp(3.6rem, 8.5vw, 5.5rem);
       font-weight: 700;
       line-height: 0.95;
       color: var(--ink);
-      transform: rotate(-3deg);
-      display: inline-block;
+      transform: rotate(-2.5deg);
+      display: block;
+    }
+    .ledger-word {
+      margin-top: 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
     }
 
-    .beside-guide {
-      display: flex;
+    .companion-inline {
+      position: relative;
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
-    .m-char-btn {
+    .char-trigger {
       background: transparent;
-      border: none;
+      border: 0;
       padding: 0;
       cursor: pointer;
       display: inline-flex;
       align-items: flex-end;
       line-height: 0;
     }
-    .m-sprite {
-      max-width: 96px;
-      max-height: 108px;
-      width: auto;
+    .char-trigger:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+    .char-img {
+      width: 92px;
       height: auto;
       display: block;
-      transform-origin: bottom center;
-      transition: transform 0.2s ease;
       filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+      transition: transform 0.2s ease;
     }
-    .m-sprite.m-walk { transform: translateX(-2px) translateY(-2px); }
-    .m-sprite.m-run  { transform: translateX(3px) translateY(-4px); }
-    .m-sprite.m-jump { transform: translateY(-14px) scale(1.03); }
-    .m-sprite.m-land { transform: translateY(2px) scaleX(1.05) scaleY(0.95); }
-
-    .m-side-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-width: 230px;
-      font-family: var(--mono);
+    .char-trigger:hover .char-img {
+      transform: translateY(-2px);
     }
-    .m-status {
-      font-size: 11px;
+    .speech-bubble {
+      display: none;
+      position: absolute;
+      bottom: calc(100% + 10px);
+      right: 0;
+      width: 245px;
+      background: var(--surface);
       color: var(--ink);
-      line-height: 1.4;
-    }
-    .m-ask-row {
-      display: flex;
-      gap: 4px;
-    }
-    .m-ask-input {
-      flex: 1;
-      min-width: 0;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      color: var(--ink);
+      border: 1px solid rgba(229, 184, 105, 0.45);
+      border-radius: 10px 10px 2px 10px;
+      padding: 10px 12px;
       font-family: var(--mono);
-      font-size: 11px;
-      padding: 5px 7px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      z-index: 20;
     }
-    .m-ask-input:focus { outline: 1px solid var(--gold); border-color: var(--gold); }
-    .m-mini-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      color: var(--gold);
-      font-family: var(--mono);
-      font-size: 10.5px;
-      padding: 4px 7px;
-      cursor: pointer;
-    }
-    .m-mini-btn:hover { border-color: var(--gold); }
-    .m-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 10.5px;
-      color: var(--muted);
-    }
+    .speech-bubble.open { display: block; }
 
-    .sketch-rule {
-      width: min(480px, 100%);
-      height: 14px;
-      margin: 10px auto 14px;
+    .doodle-rule {
+      width: 100%;
+      height: 16px;
+      margin: 12px 0 28px;
       display: block;
-      opacity: 0.75;
-    }
-    .intro {
-      text-align: center;
-      color: var(--muted);
-      margin: 0 auto 36px;
-      max-width: 560px;
-      font-size: 1rem;
+      opacity: 0.72;
     }
 
-    .post {
+    .review-item {
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 20px;
+      gap: 24px;
       align-items: center;
-      text-decoration: none;
-      color: inherit;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 22px 24px;
-      margin-bottom: 24px;
-      transition: border-color 0.18s ease, transform 0.18s ease;
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
     }
-    .post:hover { border-color: var(--gold); transform: translateY(-2px); }
-    .meta { font-family: var(--mono); font-size: 11px; color: var(--gold); margin-bottom: 6px; }
-    .title { font-size: 1.25rem; font-weight: 800; color: #fff; margin-bottom: 6px; }
-    .desc { font-size: 0.94rem; color: var(--muted); margin-bottom: 10px; }
-    .read-cta { font-family: var(--mono); font-size: 12px; color: var(--gold); }
-    .post-badge {
-      font-family: var(--script);
-      font-size: 1rem;
+    .review-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
       color: var(--gold);
-      border: 1px solid rgba(229, 184, 105, 0.45);
+      margin-bottom: 6px;
+    }
+    .review-title {
+      font-size: clamp(1.25rem, 2.8vw, 1.75rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .review-title a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .review-title a:hover { color: var(--gold); }
+    .review-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+    .review-link {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .review-tag {
+      font-family: var(--script);
+      font-size: 1.05rem;
+      color: var(--gold);
+      border: 1px dashed rgba(229, 184, 105, 0.45);
       padding: 8px 12px;
       border-radius: 6px;
+      transform: rotate(-2deg);
     }
-
-    .m-letter {
-      display: inline-block;
-      cursor: pointer;
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-    }
-    .m-letter:hover { color: var(--gold); }
 
     footer {
-      margin-top: 56px;
-      text-align: center;
+      margin-top: 48px;
       font-family: var(--mono);
       font-size: 11px;
       color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
     }
+
     @media (max-width: 640px) {
-      .post { grid-template-columns: 1fr; }
-      .m-sprite { max-width: 78px; max-height: 90px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .m-sprite, .m-letter { transition: none !important; transform: none !important; }
+      .review-item { grid-template-columns: 1fr; }
+      .char-img { width: 76px; }
+      .speech-bubble { right: auto; left: 0; width: 220px; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap" id="top-section">
-    <header class="topbar">
-      <div>
-        <div class="kicker">AMSTERDAM // ERRATA</div>
-        <div>STORIES · ARTICLES · FUNNY BITS</div>
-      </div>
-      <nav class="nav-links" aria-label="Archive navigation">
+  <div class="page">
+    <header class="hdr">
+      <div><span class="place">AMSTERDAM</span> // ERRATA</div>
+      <nav aria-label="Archive">
         <a href="./beckham-8/">001 · Beckham #8</a>
       </nav>
     </header>
 
-    <section class="masthead" id="hero-section" aria-label="Errata header">
-      <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">errata</h1>
-      <img
-        src="./assets/errata-wordmark.png"
-        alt="errata"
-        class="errata-wm-img"
-        onerror="this.style.display='none';document.getElementById('wm-script').style.display='inline-block';"
-      />
-      <span id="wm-script" class="errata-wm-script" style="display:none;">errata</span>
+    <section class="hero" aria-label="Errata header">
+      <div class="brand-col">
+        <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">errata</h1>
+        <img
+          src="./assets/errata-wordmark.png"
+          alt="errata"
+          class="wordmark-img"
+          onerror="this.style.display='none';document.getElementById('wm-fb').style.display='block';"
+        />
+        <span id="wm-fb" class="wordmark-fallback" style="display:none;">errata</span>
+        <div class="ledger-word">Ledger</div>
+      </div>
 
-      <div class="beside-guide" id="merella-guide">
-        <button class="m-char-btn" id="m-btn" type="button" aria-label="Interact with MERELLA">
-          <img class="m-sprite" id="m-sprite" src="./assets/merella/idle.png" alt="MERELLA" />
-        </button>
-        <div class="m-side-panel">
-          <div class="m-status" id="m-status">Ask what a piece is about.</div>
-          <div class="m-ask-row">
-            <input class="m-ask-input" id="m-ask-input" type="text" placeholder="Ask about a story or review..." aria-label="Ask MERELLA" />
-            <button class="m-mini-btn" id="m-ask-send" type="button">Ask</button>
-          </div>
-          <div class="m-controls">
-            <button class="m-mini-btn" id="m-sound" type="button" aria-pressed="false">Sound: Off</button>
-            <button class="m-mini-btn" id="m-shave" type="button" title="Shaving sequence">Shave</button>
-            <button class="m-mini-btn" id="m-reset" type="button" hidden>Reset</button>
-          </div>
+      <div class="companion-inline">
+        <div class="speech-bubble" id="merella-bubble" role="status" aria-live="polite">
+          Hey, what do you need from me? I'm your personal assistant.
         </div>
+        <button class="char-trigger" id="merella-trigger" type="button" aria-label="Talk to MERELLA">
+          <img
+            class="char-img"
+            id="merella-sprite"
+            src="./assets/merella/idle.png"
+            alt="MERELLA"
+          />
+        </button>
       </div>
     </section>
 
-    <svg class="sketch-rule" viewBox="0 0 460 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M4 8 C120 3, 330 12, 456 6" stroke="#f3f1ec" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="6 4 18 3" />
+    <svg class="doodle-rule" viewBox="0 0 840 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M4 9 C210 2, 590 15, 836 7" stroke="#f3f1ec" stroke-width="1.2" stroke-dasharray="7 5 18 4" />
     </svg>
 
-    <p class="intro">Errata stories, articles, funny bits — Amsterdam. Plus article reviews.</p>
-
-    <main id="archive-section">
-      <a class="post" href="./beckham-8/">
+    <main>
+      <article class="review-item">
         <div>
-          <div class="meta">001 · ARTICLE REVIEW · IT / EN</div>
-          <div class="title">BECKHAM #8: The Wrong Number on the Right Shirt</div>
-          <div class="desc">Review: a 1996 Inter friendly on TV, a sports shop, and a #8 shirt.</div>
-          <div class="read-cta">Read review →</div>
+          <div class="review-meta">001 · ARTICLE REVIEW · IT / EN</div>
+          <h2 class="review-title"><a href="./beckham-8/">BECKHAM #8: The Wrong Number on the Right Shirt</a></h2>
+          <p class="review-desc">Review: a 1996 Inter friendly on TV, a sports shop, and a #8 shirt.</p>
+          <a class="review-link" href="./beckham-8/">Read review →</a>
         </div>
-        <div class="post-badge">BECKHAM #8</div>
-      </a>
+        <div class="review-tag">BECKHAM #8</div>
+      </article>
     </main>
 
-    <footer id="footer-section">
-      errata — Amsterdam · Andrea Merella
+    <footer>
+      <span>errata — Amsterdam</span>
+      <span>Andrea Merella</span>
     </footer>
   </div>
 
   <script>
     (function () {
-      const BASE = "./assets/merella/";
-      const BALD_KEY = "errata_merella_bald_v1";
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const PRIO = { idle: 0, scroll: 1, section: 2, wave: 3, kick: 4, coding: 5, shave: 6 };
+      const trigger = document.getElementById("merella-trigger");
+      const bubble = document.getElementById("merella-bubble");
+      const sprite = document.getElementById("merella-sprite");
+      if (!trigger || !bubble || !sprite) return;
 
-      class QuietAudio {
-        constructor() { this.muted = true; this.ctx = null; }
-        toggle() {
-          this.muted = !this.muted;
-          if (!this.muted && !this.ctx) {
-            const C = window.AudioContext || window.webkitAudioContext;
-            if (C) this.ctx = new C();
-          }
-          if (!this.muted && this.ctx && this.ctx.state === "suspended") {
-            this.ctx.resume().catch(() => {});
-          }
-          return this.muted;
+      const poses = ["idle.png", "wave.png", "coding.png", "bald_peace.png"].filter(Boolean);
+      let idx = 0;
+
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        bubble.classList.toggle("open");
+        idx = (idx + 1) % poses.length;
+        const nextSrc = "./assets/merella/" + poses[idx];
+        const test = new Image();
+        test.onload = () => { sprite.src = nextSrc; };
+        test.src = nextSrc;
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!bubble.contains(e.target) && e.target !== trigger) {
+          bubble.classList.remove("open");
         }
-        tone(freq = 320, dur = 0.06) {
-          if (this.muted || !this.ctx) return;
-          const t = this.ctx.currentTime;
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, t);
-          gain.gain.setValueAtTime(0.035, t);
-          gain.gain.exponentialRampToValueAtTime(0.0008, t + dur);
-          osc.connect(gain).connect(this.ctx.destination);
-          osc.start(t);
-          osc.stop(t + dur + 0.01);
-        }
-      }
-
-      class Controller {
-        constructor() {
-          this.audio = new QuietAudio();
-          this.bald = sessionStorage.getItem(BALD_KEY) === "1";
-          this.coding = false;
-          this.prio = PRIO.idle;
-          this.state = "idle";
-          this.timers = [];
-          this.hidden = document.hidden;
-          this.lastY = window.scrollY;
-          this.lastT = performance.now();
-          this.scrollTimer = null;
-          this.seen = new WeakSet();
-
-          this.sprite = document.getElementById("m-sprite");
-          this.status = document.getElementById("m-status");
-          this.btn = document.getElementById("m-btn");
-          this.soundBtn = document.getElementById("m-sound");
-          this.shaveBtn = document.getElementById("m-shave");
-          this.resetBtn = document.getElementById("m-reset");
-          this.askInput = document.getElementById("m-ask-input");
-          this.askSend = document.getElementById("m-ask-send");
-          this.resetBtn.hidden = !this.bald;
-
-          this.bind();
-          this.setupLetters();
-          this.entryWave();
-        }
-
-        wait(ms, fn) {
-          const id = window.setTimeout(() => {
-            this.timers = this.timers.filter((x) => x !== id);
-            if (!this.hidden) fn();
-          }, ms);
-          this.timers.push(id);
-        }
-
-        clearWait() {
-          this.timers.forEach((id) => window.clearTimeout(id));
-          this.timers = [];
-        }
-
-        pose(frame, cls = "") {
-          this.sprite.src = `${BASE}${frame}.png`;
-          this.sprite.className = cls ? `m-sprite ${cls}` : "m-sprite";
-        }
-
-        say(msg) {
-          if (msg) this.status.textContent = msg;
-        }
-
-        rest() {
-          this.clearWait();
-          if (this.coding) {
-            this.prio = PRIO.coding;
-            this.state = "coding";
-            this.pose("coding", "");
-            this.say("Assistant open — coding.");
-            return;
-          }
-          this.prio = PRIO.idle;
-          this.state = "idle";
-          this.pose(this.bald ? "bald_peace" : "idle", "");
-          this.say("Amsterdam notes & reviews.");
-        }
-
-        entryWave() {
-          this.clearWait();
-          this.prio = PRIO.wave;
-          this.state = "wave";
-          this.pose(this.bald ? "bald_peace" : "wave", "");
-          this.say("Hey — ask what a piece is.");
-          this.wait(1100, () => this.rest());
-        }
-
-        setCoding(active) {
-          this.coding = Boolean(active);
-          if (this.coding && PRIO.coding >= this.prio) {
-            this.clearWait();
-            this.prio = PRIO.coding;
-            this.state = "coding";
-            this.pose("coding", "");
-            this.say("Assistant open — coding.");
-          } else if (!this.coding && this.state === "coding") {
-            this.rest();
-          }
-        }
-
-        runShave() {
-          this.clearWait();
-          this.prio = PRIO.shave;
-          this.state = "shave";
-          const steps = [
-            [0, "shave_grab", "Grabbing the beanie...", () => this.audio.tone(270, 0.05)],
-            [650, "shave_beanie_off", "Beanie off.", () => this.audio.tone(310, 0.05)],
-            [1350, "shave_buzz_1", "First buzz pass...", () => this.audio.tone(145, 0.08)],
-            [2050, "shave_buzz_2", "Second buzz pass...", () => this.audio.tone(155, 0.08)],
-            [2750, "shave_proud", "Clean trim.", () => this.audio.tone(440, 0.08)],
-            [3550, "bald_peace", "Peace — saved for session.", () => {
-              this.bald = true;
-              sessionStorage.setItem(BALD_KEY, "1");
-              this.resetBtn.hidden = false;
-              this.audio.tone(520, 0.07);
-            }]
-          ];
-          steps.forEach(([ms, frame, text, fn]) => {
-            this.wait(ms, () => {
-              this.pose(frame, "");
-              this.say(text);
-              if (fn) fn();
-            });
-          });
-          this.wait(4800, () => this.rest());
-        }
-
-        resetLook() {
-          sessionStorage.removeItem(BALD_KEY);
-          this.bald = false;
-          this.resetBtn.hidden = true;
-          this.entryWave();
-        }
-
-        kickLetter(el) {
-          if (PRIO.kick < this.prio) return;
-          this.clearWait();
-          this.prio = PRIO.kick;
-          this.state = "kick";
-          this.pose("jump_kick", "");
-          this.audio.tone(190, 0.09);
-          this.say("Kicked.");
-          if (!reduced) {
-            const dx = (Math.random() > 0.5 ? 1 : -1) * 26;
-            const dy = -14;
-            el.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(${dx * 0.4}deg)`;
-            this.wait(260, () => {
-              el.style.transform = "translate3d(0, 0, 0) rotate(0deg)";
-            });
-          }
-          this.wait(650, () => this.rest());
-        }
-
-        setupLetters() {
-          document.querySelectorAll(".title").forEach((el) => {
-            if (el.dataset.kickBound) return;
-            el.dataset.kickBound = "1";
-            const txt = el.textContent;
-            el.textContent = "";
-            [...txt].forEach((ch) => {
-              if (!ch.trim()) {
-                el.appendChild(document.createTextNode(ch));
-                return;
-              }
-              const s = document.createElement("span");
-              s.className = "m-letter";
-              s.textContent = ch;
-              s.addEventListener("click", (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                this.kickLetter(s);
-              });
-              el.appendChild(s);
-            });
-          });
-        }
-
-        answer(raw) {
-          const q = (raw || "").toLowerCase().trim();
-          this.setCoding(true);
-          let reply = "Errata stories, articles, funny bits from Amsterdam, plus article reviews.";
-          if (q.includes("beckham") || q.includes("shirt") || q.includes("001") || q.includes("review")) {
-            reply = "001 review: a 1996 Inter friendly on TV, a sports shop, and a #8 shirt.";
-          } else if (q.includes("amsterdam") || q.includes("story") || q.includes("funny") || q.includes("errata")) {
-            reply = "Errata stories, articles, funny bits — Amsterdam.";
-          }
-          this.say(reply);
-          this.wait(2200, () => this.setCoding(false));
-        }
-
-        bind() {
-          this.btn.addEventListener("click", () => {
-            this.audio.tone(360, 0.05);
-            if (PRIO.wave >= this.prio) {
-              this.clearWait();
-              this.prio = PRIO.wave;
-              this.state = "wave";
-              this.pose(this.bald ? "bald_peace" : "wave", "");
-              this.say("Ask what a piece is.");
-              this.wait(1000, () => this.rest());
-            }
-          });
-
-          this.soundBtn.addEventListener("click", () => {
-            const muted = this.audio.toggle();
-            this.soundBtn.setAttribute("aria-pressed", String(!muted));
-            this.soundBtn.textContent = muted ? "Sound: Off" : "Sound: On";
-            if (!muted) this.audio.tone(440, 0.06);
-          });
-
-          this.shaveBtn.addEventListener("click", () => this.runShave());
-          this.resetBtn.addEventListener("click", () => this.resetLook());
-
-          const submitQ = () => {
-            if (!this.askInput) return;
-            this.answer(this.askInput.value);
-            this.askInput.value = "";
-          };
-          if (this.askSend) this.askSend.addEventListener("click", submitQ);
-          if (this.askInput) {
-            this.askInput.addEventListener("keydown", (e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                submitQ();
-              }
-            });
-          }
-
-          window.addEventListener("scroll", () => {
-            if (this.hidden || reduced) return;
-            const now = performance.now();
-            const dy = Math.abs(window.scrollY - this.lastY);
-            const dt = Math.max(16, now - this.lastT);
-            this.lastY = window.scrollY;
-            this.lastT = now;
-            if (dy < 6 || PRIO.scroll < this.prio) return;
-            const mode = (dy / dt) > 1.35 ? "run" : "walk";
-            this.prio = PRIO.scroll;
-            this.state = mode;
-            this.pose(mode, `m-${mode}`);
-            window.clearTimeout(this.scrollTimer);
-            this.scrollTimer = window.setTimeout(() => {
-              if (this.state === "walk" || this.state === "run") this.rest();
-            }, 180);
-          }, { passive: true });
-
-          const sections = document.querySelectorAll("section, main, footer");
-          if ("IntersectionObserver" in window && sections.length) {
-            const obs = new IntersectionObserver((entries) => {
-              entries.forEach((en) => {
-                if (en.isIntersecting && !this.seen.has(en.target)) {
-                  this.seen.add(en.target);
-                  if (window.scrollY > 40 && !reduced && PRIO.section >= this.prio) {
-                    this.clearWait();
-                    this.prio = PRIO.section;
-                    this.state = "jump";
-                    this.pose("jump", "m-jump");
-                    this.wait(300, () => {
-                      this.state = "land";
-                      this.pose("land", "m-land");
-                    });
-                    this.wait(650, () => this.rest());
-                  }
-                }
-              });
-            }, { threshold: 0.35 });
-            sections.forEach((s) => obs.observe(s));
-          }
-
-          document.addEventListener("visibilitychange", () => {
-            this.hidden = document.hidden;
-            if (this.hidden) this.clearWait();
-            else this.rest();
-          });
-        }
-      }
-
-      window.addEventListener("DOMContentLoaded", () => {
-        window.errataMerella = new Controller();
       });
     })();
   </script>
