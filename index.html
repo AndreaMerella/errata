@@ -105,7 +105,10 @@
       height: auto;
       display: block;
       filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
-      transition: transform 0.2s ease;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .char-img.is-swapping {
+      opacity: 0.35;
     }
     .char-trigger:hover .char-img {
       transform: translateY(-2px);
@@ -201,6 +204,9 @@
       .char-img { width: 76px; }
       .speech-bubble { right: auto; left: 0; width: 220px; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      .char-img { transition: none !important; transform: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -264,27 +270,50 @@
 
   <script>
     (function () {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const trigger = document.getElementById("merella-trigger");
       const bubble = document.getElementById("merella-bubble");
       const sprite = document.getElementById("merella-sprite");
       if (!trigger || !bubble || !sprite) return;
 
-      const poses = ["idle.png", "wave.png", "coding.png", "bald_peace.png"].filter(Boolean);
+      const calmCycle = ["./assets/merella/idle.png", "./assets/merella/wave.png"];
       let idx = 0;
+
+      function swapSmoothly(src) {
+        const pre = new Image();
+        pre.onload = () => {
+          sprite.classList.add("is-swapping");
+          setTimeout(() => {
+            sprite.src = src;
+            sprite.classList.remove("is-swapping");
+          }, 120);
+        };
+        pre.src = src;
+      }
+
+      setInterval(() => {
+        if (document.hidden || bubble.classList.contains("open")) return;
+        idx = (idx + 1) % calmCycle.length;
+        swapSmoothly(calmCycle[idx]);
+      }, 4200);
 
       trigger.addEventListener("click", (e) => {
         e.stopPropagation();
-        bubble.classList.toggle("open");
-        idx = (idx + 1) % poses.length;
-        const nextSrc = "./assets/merella/" + poses[idx];
-        const test = new Image();
-        test.onload = () => { sprite.src = nextSrc; };
-        test.src = nextSrc;
+        const opening = !bubble.classList.contains("open");
+        bubble.classList.toggle("open", opening);
+        if (opening) {
+          swapSmoothly("./assets/merella/wave.png");
+        } else {
+          idx = 0;
+          swapSmoothly("./assets/merella/idle.png");
+        }
       });
 
       document.addEventListener("click", (e) => {
         if (!bubble.contains(e.target) && e.target !== trigger) {
           bubble.classList.remove("open");
+          idx = 0;
+          swapSmoothly("./assets/merella/idle.png");
         }
       });
     })();
