@@ -80,50 +80,6 @@
       color: var(--gold);
     }
 
-    .companion-inline {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-    }
-    .char-trigger {
-      background: transparent;
-      border: 0;
-      padding: 0;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: flex-end;
-      line-height: 0;
-    }
-    .char-trigger:focus-visible {
-      outline: 2px solid var(--gold);
-      outline-offset: 4px;
-      border-radius: 6px;
-    }
-    .char-img {
-      width: 58px;
-      height: auto;
-      display: block;
-      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5));
-    }
-    .speech-bubble {
-      display: none;
-      position: absolute;
-      bottom: calc(100% + 8px);
-      right: 0;
-      width: 240px;
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid rgba(229, 184, 105, 0.45);
-      border-radius: 10px 10px 2px 10px;
-      padding: 9px 11px;
-      font-family: var(--mono);
-      font-size: 11px;
-      line-height: 1.45;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
-      z-index: 20;
-    }
-    .speech-bubble.open { display: block; }
-
     .doodle-rule {
       width: 100%;
       height: 16px;
@@ -193,18 +149,24 @@
 
     @media (max-width: 640px) {
       .review-item { grid-template-columns: 1fr; }
-      .char-img { width: 52px; }
-      .speech-bubble { right: auto; left: 0; width: 215px; }
     }
+    .hdr-right { display: flex; align-items: center; gap: 14px; }
   </style>
+  <link rel="stylesheet" href="./css/errata-helper.css" />
 </head>
 <body>
   <div class="page">
     <header class="hdr">
       <div><span class="place">AMSTERDAM</span> // ERRATA</div>
+      <div class="hdr-right">
       <nav aria-label="Archive">
         <a href="./beckham-8/">001 · Beckham #8</a>
       </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Lingua">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="it" aria-pressed="false">IT</button>
+      </div>
+      </div>
     </header>
 
     <section class="hero" aria-label="Errata header">
@@ -217,22 +179,10 @@
           onerror="this.style.display='none';document.getElementById('wm-fb').style.display='block';"
         />
         <span id="wm-fb" class="wordmark-fallback" style="display:none;">errata</span>
-        <div class="ledger-word">Ledger</div>
+        <div class="ledger-word" data-i18n="ledger">Ledger</div>
       </div>
 
-      <div class="companion-inline">
-        <div class="speech-bubble" id="merella-bubble" role="status" aria-live="polite">
-          Hey, what do you need from me? I'm your personal assistant.
-        </div>
-        <button class="char-trigger" id="merella-trigger" type="button" aria-label="Talk to MERELLA">
-          <img
-            class="char-img"
-            id="merella-sprite"
-            src="./assets/merella/idle.png"
-            alt="MERELLA"
-          />
-        </button>
-      </div>
+      <div id="errata-helper" data-page="home" data-root="./"></div>
     </section>
 
     <svg class="doodle-rule" viewBox="0 0 840 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -242,10 +192,10 @@
     <main>
       <article class="review-item">
         <div>
-          <div class="review-meta">001 · ARTICLE REVIEW · IT / EN</div>
-          <h2 class="review-title"><a href="./beckham-8/">BECKHAM #8: The Wrong Number on the Right Shirt</a></h2>
-          <p class="review-desc">Review: a 1996 Inter friendly on TV, a sports shop, and a #8 shirt.</p>
-          <a class="review-link" href="./beckham-8/">Read review →</a>
+          <div class="review-meta" data-i18n="meta">001 · ARTICLE REVIEW · IT / EN</div>
+          <h2 class="review-title"><a href="./beckham-8/" data-i18n="title1">BECKHAM #8: The Wrong Number on the Right Shirt</a></h2>
+          <p class="review-desc" data-i18n="desc1">Review: a 1996 Inter friendly on TV, a sports shop, and a #8 shirt.</p>
+          <a class="review-link" href="./beckham-8/" data-i18n="read1">Read review →</a>
         </div>
         <div class="review-tag">BECKHAM #8</div>
       </article>
@@ -258,22 +208,15 @@
   </div>
 
   <script>
-    (function () {
-      const trigger = document.getElementById("merella-trigger");
-      const bubble = document.getElementById("merella-bubble");
-      if (!trigger || !bubble) return;
-
-      trigger.addEventListener("click", (e) => {
-        e.stopPropagation();
-        bubble.classList.toggle("open");
-      });
-
-      document.addEventListener("click", (e) => {
-        if (!bubble.contains(e.target) && e.target !== trigger) {
-          bubble.classList.remove("open");
-        }
-      });
-    })();
+    window.ERRATA_IT = {
+      ledger: "Registro",
+      meta: "001 · RECENSIONE · IT / EN",
+      title1: "BECKHAM #8: il numero sbagliato sulla maglia giusta",
+      desc1: "Recensione: un'amichevole contro l'Inter vista in TV nel 1996, un negozio di sport e una maglia con il #8.",
+      read1: "Leggi la recensione →"
+    };
   </script>
+  <script src="./js/errata-lang.js"></script>
+  <script src="./js/errata-helper.js"></script>
 </body>
 </html>
